@@ -1248,7 +1248,7 @@ export function createInitialSeedStore() {
         "Submit your measurements online or book a private consultation with our Abuja master tailors.",
       ctaLabel: "Request Custom Fit",
       ctaUrl: "/custom-fit",
-      backgroundColor: "#28211C",
+      backgroundColor: "#161412",
       textColor: "#F4F1EA",
       buttonBgColor: "#F4F1EA",
       buttonTextColor: "#161412",

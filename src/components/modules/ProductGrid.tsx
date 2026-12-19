@@ -60,7 +60,7 @@ export function ProductGrid({
     return (
       <div
         data-testid="product-grid-skeleton"
-        className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3"
       >
         {Array.from({ length: 6 }).map((_, idx) => (
           <ProductCardSkeleton key={idx} />
@@ -86,7 +86,7 @@ export function ProductGrid({
     <div className="space-y-10">
       <div
         data-testid="product-grid"
-        className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3"
       >
         {items.map((item, idx) => (
           <motion.div

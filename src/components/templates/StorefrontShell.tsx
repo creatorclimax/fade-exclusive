@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUp, Menu, ShoppingBag } from "lucide-react";
+import { ArrowUp, Menu } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { Logo } from "@/components/atoms/Logo";
 import { SheetDrawer } from "@/components/ui/sheet";
@@ -85,7 +85,6 @@ export function StorefrontShell({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const isCustomFitActive = isNavLinkActive("/custom-fit", activePath);
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -110,39 +109,36 @@ export function StorefrontShell({
 
       <header
         className={cn(
-          "sticky top-0 z-40 transition-all duration-300",
-          isScrolled ? "px-3 pt-2.5 sm:px-6" : "border-b border-border bg-background",
+          "sticky top-0 z-40 border-b bg-background/95 backdrop-blur-sm transition-[border-color] duration-300",
+          isScrolled ? "border-border" : "border-border/60",
         )}
       >
         <div
           className={cn(
-            "mx-auto flex items-center justify-between transition-all duration-300",
-            isScrolled
-              ? "h-16 max-w-6xl rounded-lg border border-border/90 bg-surface-elevated/95 px-4 shadow-md backdrop-blur-md sm:px-6"
-              : "h-20 max-w-7xl px-4 sm:px-6 lg:px-8",
+            "mx-auto flex items-center gap-8 px-5 sm:px-10",
+            "h-[88px]",
           )}
         >
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open navigation menu"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border text-foreground transition-colors hover:border-accent lg:hidden cursor-pointer"
-            >
-              <Menu className="h-5 w-5" />
-            </button>
-            <Link
-              href="/"
-              aria-label="Fadé Exclusive Home"
-              aria-current={activePath === "/" ? "page" : undefined}
-            >
-              <Logo variant="editorial" />
-            </Link>
-          </div>
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(true)}
+            aria-label="Open navigation menu"
+            className="-ml-2 inline-flex h-11 w-11 cursor-pointer items-center justify-center text-foreground lg:hidden"
+          >
+            <Menu className="h-5 w-5" strokeWidth={1.4} />
+          </button>
+          <Link
+            href="/"
+            aria-label="Fadé Exclusives home"
+            aria-current={activePath === "/" ? "page" : undefined}
+            className="mr-auto lg:mr-0"
+          >
+            <Logo variant="editorial" markClassName="h-7" />
+          </Link>
 
           <nav
             aria-label="Primary storefront navigation"
-            className="hidden h-full lg:flex lg:items-center lg:gap-7"
+            className="ml-auto hidden items-center gap-8 lg:flex"
           >
             {NAV_LINKS.map((item) => {
               const isActive = isNavLinkActive(item.href, activePath);
@@ -151,12 +147,8 @@ export function StorefrontShell({
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={cn(
-                    "relative inline-flex h-full items-center text-xs uppercase tracking-[0.18em] transition-colors",
-                    isActive
-                      ? "font-semibold text-accent after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-accent"
-                      : "font-medium text-foreground hover:text-accent",
-                  )}
+                  className="nav-link py-3 text-[13px] font-semibold tracking-[-0.005em] text-foreground"
+                  data-active={isActive || undefined}
                 >
                   {item.label}
                 </Link>
@@ -164,48 +156,32 @@ export function StorefrontShell({
             })}
           </nav>
 
-          <div className="flex items-center gap-2.5">
-            <Link
-              href="/custom-fit"
-              aria-current={isCustomFitActive ? "page" : undefined}
-              className={cn(
-                "hidden sm:inline-flex min-h-[40px] items-center rounded-lg border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] transition-all duration-200 active:scale-[0.98]",
-                isCustomFitActive
-                  ? "border-accent bg-accent text-accent-foreground"
-                  : "border-foreground/30 text-foreground hover:border-accent hover:bg-surface",
-              )}
+          <button
+            type="button"
+            onClick={onOpenCartDrawer}
+            data-testid="open-cart-button"
+            aria-label={`Open shopping bag (${cartCount} items)`}
+            className="group relative -mr-2 inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 px-2 text-foreground"
+          >
+            <svg
+              width="22"
+              height="24"
+              viewBox="0 0 24 26"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.3"
+              aria-hidden="true"
+              className="transition-transform duration-500 ease-[cubic-bezier(.2,1.6,.4,1)] group-hover:-translate-y-0.5 group-active:scale-90"
             >
-              Bespoke Inquiry
-            </Link>
-
-            <button
-              type="button"
-              onClick={onOpenCartDrawer}
-              data-testid="open-cart-button"
-              aria-label={`Open shopping bag (${cartCount} items)`}
-              className={cn(
-                "relative inline-flex h-11 items-center gap-2 rounded-lg border px-3.5 text-xs font-semibold uppercase tracking-[0.14em] transition-all duration-200 active:scale-[0.98] cursor-pointer",
-                isNavLinkActive("/cart", activePath) ||
-                  isNavLinkActive("/checkout", activePath)
-                  ? "border-accent bg-surface text-accent"
-                  : "border-border bg-surface-elevated text-foreground hover:border-foreground",
-              )}
+              <path d="M4 8h16l1 16H3L4 8zM8 8V6a4 4 0 0 1 8 0v2" />
+            </svg>
+            <span
+              data-testid="cart-badge-count"
+              className="text-[10px] font-medium tabular"
             >
-              <ShoppingBag className="h-4 w-4" />
-              <span className="hidden sm:inline">Bag</span>
-              <span
-                data-testid="cart-badge-count"
-                className={cn(
-                  "inline-flex h-5 min-w-[20px] items-center justify-center rounded-md px-1 text-[10px] font-bold",
-                  cartCount > 0
-                    ? "bg-accent text-accent-foreground"
-                    : "bg-muted text-muted-foreground",
-                )}
-              >
-                {cartCount}
-              </span>
-            </button>
-          </div>
+              {cartCount}
+            </span>
+          </button>
         </div>
       </header>
 
@@ -287,7 +263,7 @@ export function StorefrontShell({
             </div>
 
             <div>
-              <h2 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-accent">
+              <h2 className="text-[11px] font-medium uppercase tracking-[0.18em] text-obsidian-foreground/55">
                 The House
               </h2>
               <ul className="mt-4 space-y-2.5 text-xs">
@@ -301,8 +277,8 @@ export function StorefrontShell({
                         className={cn(
                           "inline-flex items-center gap-2 transition-colors",
                           isActive
-                            ? "font-semibold text-accent underline decoration-accent decoration-2 underline-offset-4"
-                            : "text-obsidian-foreground/80 hover:text-accent",
+                            ? "font-semibold text-obsidian-foreground underline decoration-1 underline-offset-4"
+                            : "text-obsidian-foreground/75 hover:text-obsidian-foreground",
                         )}
                       >
                         {isActive && (
@@ -320,7 +296,7 @@ export function StorefrontShell({
             </div>
 
             <div>
-              <h2 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-accent">
+              <h2 className="text-[11px] font-medium uppercase tracking-[0.18em] text-obsidian-foreground/55">
                 Client Services
               </h2>
               <ul className="mt-4 space-y-2.5 text-xs">
@@ -334,8 +310,8 @@ export function StorefrontShell({
                         className={cn(
                           "inline-flex items-center gap-2 transition-colors",
                           isActive
-                            ? "font-semibold text-accent underline decoration-accent decoration-2 underline-offset-4"
-                            : "text-obsidian-foreground/80 hover:text-accent",
+                            ? "font-semibold text-obsidian-foreground underline decoration-1 underline-offset-4"
+                            : "text-obsidian-foreground/75 hover:text-obsidian-foreground",
                         )}
                       >
                         {isActive && (
@@ -353,7 +329,7 @@ export function StorefrontShell({
             </div>
 
             <div>
-              <h2 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-accent">
+              <h2 className="text-[11px] font-medium uppercase tracking-[0.18em] text-obsidian-foreground/55">
                 Legal &amp; Policies
               </h2>
               <ul className="mt-4 space-y-2.5 text-xs">
@@ -367,8 +343,8 @@ export function StorefrontShell({
                         className={cn(
                           "inline-flex items-center gap-2 transition-colors",
                           isActive
-                            ? "font-semibold text-accent underline decoration-accent decoration-2 underline-offset-4"
-                            : "text-obsidian-foreground/80 hover:text-accent",
+                            ? "font-semibold text-obsidian-foreground underline decoration-1 underline-offset-4"
+                            : "text-obsidian-foreground/75 hover:text-obsidian-foreground",
                         )}
                       >
                         {isActive && (
@@ -408,7 +384,7 @@ export function StorefrontShell({
             transition={{ duration: 0.25, ease: LUXURY_EASE }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Scroll back to top"
-            className="fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-accent/40 bg-obsidian text-accent shadow-lg transition-colors hover:bg-accent hover:text-accent-foreground"
+            className="fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-foreground bg-background text-foreground transition-colors duration-300 hover:bg-foreground hover:text-background"
           >
             <ArrowUp className="h-4 w-4" />
           </motion.button>
