@@ -146,11 +146,11 @@ export function HomeContainer() {
                 </div>
               ))}
             </dl>
-            <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium">
-              <Link href="/services" className="link-draw min-h-11 py-3">
+            <div className="cta-row mt-12">
+              <Link href="/services" className="cta cta-solid">
                 Atelier services
               </Link>
-              <Link href="/about" className="link-draw min-h-11 py-3">
+              <Link href="/about" className="cta">
                 Read the portfolio
               </Link>
             </div>
@@ -248,7 +248,7 @@ export function HomeContainer() {
               <h2 className="text-4xl font-normal leading-[1.02] tracking-[-0.03em] sm:text-5xl">
                 In the press
               </h2>
-              <Link href="/press" className="link-draw min-h-11 py-3 text-sm font-medium">
+              <Link href="/press" className="cta">
                 Press archive
               </Link>
             </EditorialReveal>

@@ -444,7 +444,7 @@ export function FormRenderer({
     const colSpanMap = computeBalancedColSpans(measurementFields);
 
     return (
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 items-stretch">
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-4 items-stretch">
         {measurementFields.map((field) => {
           const errList = fieldErrors[field.key];
           const errMsg = errList?.[0];
@@ -457,7 +457,7 @@ export function FormRenderer({
             <div
               key={field.key}
               className={cn(
-                "flex h-full flex-col justify-between bg-surface p-4",
+                "flex h-full flex-col justify-between bg-surface p-3.5 sm:p-4",
                 colSpan,
               )}
             >

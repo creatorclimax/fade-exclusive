@@ -30,7 +30,7 @@ const LOOK_META = [
     h: 1055,
     cropped: false,
     alt: "Model in a golden-ochre embroidered agbada ensemble",
-    pieces: [0, 4, 3],
+    pieces: [0],
   },
   {
     name: "Alabaster Court",
@@ -39,7 +39,7 @@ const LOOK_META = [
     h: 1108,
     cropped: false,
     alt: "Model in a cream agbada with gold geometric embroidery and matching cap",
-    pieces: [1, 5, 4],
+    pieces: [1],
   },
   {
     name: "Sand Morning",
@@ -48,7 +48,7 @@ const LOOK_META = [
     h: 1106,
     cropped: true,
     alt: "Model in a sand-toned senator tunic set",
-    pieces: [2, 0, 5],
+    pieces: [2],
   },
   {
     name: "Obsidian Noir",
@@ -57,7 +57,7 @@ const LOOK_META = [
     h: 1101,
     cropped: false,
     alt: "Model in a black chevron-seamed kaftan with tailored trousers",
-    pieces: [3, 1, 4],
+    pieces: [3],
   },
   {
     name: "Emerald Evening",
@@ -66,7 +66,7 @@ const LOOK_META = [
     h: 1083,
     cropped: true,
     alt: "Model in a tailored evening jacket with a mandarin collar",
-    pieces: [5, 2, 3],
+    pieces: [5],
   },
 ] as const;
 
@@ -938,14 +938,14 @@ export function RunwaySection({
             <div className="rw__panel-head">
               <h2 className="rw__panel-title">In this look</h2>
               <span className="rw__label" key={`c${index}`}>
-                {resolved.length || 3} pieces
+                The piece
               </span>
             </div>
 
             <div className="rw__look-panel is-in" key={index}>
               <div className="rw__mhead">
                 <span className="rw__mhead-title">{look.name}</span>
-                <span className="rw__label">{resolved.length || 3} pieces</span>
+                <span className="rw__label">The piece</span>
               </div>
 
               <ul className="rw__items" role="list">
@@ -1093,8 +1093,8 @@ export function RunwaySection({
                 </p>
                 <div className="rw__bundle-row">
                   <div className="rw__bundle-copy">
-                    <span className="rw__bundle-title">Complete the look</span>
-                    <span className="rw__bundle-note">All {resolved.length || 3} pieces, one fitting</span>
+                    <span className="rw__bundle-title">Total</span>
+                    <span className="rw__bundle-note">All The piece, one fitting</span>
                   </div>
                   <div className="rw__bundle-price tabular">
                     <strong>
@@ -1108,8 +1108,8 @@ export function RunwaySection({
                   disabled={complete || resolved.length === 0}
                   onClick={() => addFullLook(index)}
                 >
-                  <span className="rw__cta-add">Add full look to bag</span>
-                  <span className="rw__cta-done">Full look in your bag</span>
+                  <span className="rw__cta-add">Add to bag</span>
+                  <span className="rw__cta-done">In your bag</span>
                   <svg className="rw__cta-arrow" width="22" height="12" viewBox="0 0 26 14" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                     <path d="M1 7h24M19 1l6 6-6 6" />
                   </svg>

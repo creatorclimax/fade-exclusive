@@ -41,7 +41,7 @@ export function AtelierJourney() {
       return;
     }
     const mm = gsap.matchMedia();
-    mm.add("(min-width: 900px)", () => {
+    mm.add("(min-width: 1024px)", () => {
       const figs = gsap.utils.toArray<HTMLElement>("[data-fig]", el);
       const chs = gsap.utils.toArray<HTMLElement>("[data-chapter]", el);
       gsap.set(figs.slice(1), { xPercent: 40, opacity: 0, scale: 0.92 });
@@ -78,7 +78,7 @@ export function AtelierJourney() {
       aria-label="How a piece is made"
       className="group/j relative overflow-hidden bg-surface lg:box-border lg:h-screen lg:pt-[88px]"
     >
-      <div className="mx-auto grid h-full max-w-[1440px] grid-cols-1 items-center gap-10 px-5 py-20 sm:px-10 lg:grid-cols-12 lg:py-0">
+      <div className="mx-auto hidden h-full max-w-[1440px] grid-cols-12 items-center gap-10 px-10 lg:grid">
         <div className="relative z-10 lg:col-span-5">
           <p className="mb-6 text-xs text-muted-foreground">The atelier, in three movements</p>
           <div className="relative lg:min-h-[260px]">
@@ -101,7 +101,7 @@ export function AtelierJourney() {
           <div className="mt-10 hidden h-px w-full max-w-md bg-border lg:block">
             <div data-bar className="h-px origin-left scale-x-0 bg-foreground" />
           </div>
-          <Link href="/services" className="link-draw mt-10 inline-flex min-h-11 items-center text-sm font-medium">
+          <Link href="/services" className="cta mt-10">
             Commission a piece
           </Link>
         </div>
@@ -133,6 +133,47 @@ export function AtelierJourney() {
               50% deposit starts the cut. Drag me, I spring back.
             </p>
           </GlassPanel>
+        </div>
+      </div>
+
+      {/* mobile: a swipeable rail, one card per movement */}
+      <div className="lg:hidden">
+        <div className="px-5 pb-6 pt-16 sm:px-10">
+          <p className="text-sm text-muted-foreground">The atelier, in three movements</p>
+          <h2 className="mt-3 max-w-[12ch] text-4xl font-normal leading-[1.02] tracking-[-0.035em]">
+            How a piece is made
+          </h2>
+        </div>
+        <ul
+          className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:px-10 [&::-webkit-scrollbar]:hidden"
+          data-no-reveal
+        >
+          {CHAPTERS.map((c) => (
+            <li
+              key={c.n}
+              data-no-reveal
+              className="relative w-[84vw] max-w-[420px] shrink-0 snap-center overflow-hidden bg-background"
+            >
+              <div className="relative flex h-[52vh] items-end justify-center overflow-hidden bg-surface">
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-2 -top-6 select-none text-[46vw] font-normal leading-none tracking-[-0.06em] text-foreground/[0.06]"
+                >
+                  {c.n}
+                </span>
+                <img src={c.image} alt="" loading="lazy" className="relative max-h-[92%] w-auto object-contain" />
+              </div>
+              <div className="p-6">
+                <h3 className="text-3xl font-normal tracking-[-0.03em]">{c.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{c.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="px-5 pb-20 pt-4 sm:px-10">
+          <Link href="/services" className="cta cta-solid w-full justify-between sm:w-auto">
+            Commission a piece
+          </Link>
         </div>
       </div>
     </section>

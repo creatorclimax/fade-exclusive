@@ -189,3 +189,47 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes page-in { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 .page-in { animation: page-in .9s var(--ease-silk) backwards; }
 @media (prefers-reduced-motion: reduce) { .page-in { animation: none; } }
+
+/* ---------- calls to action: real buttons, not text links ---------- */
+.cta {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  min-height: 3.25rem;
+  padding: 0 1.6rem;
+  overflow: hidden;
+  border: 1px solid var(--foreground);
+  color: var(--foreground);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.5s var(--ease-silk), transform 0.4s var(--ease-silk);
+}
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--foreground);
+  transform: translateY(101%);
+  transition: transform 0.55s var(--ease-silk);
+}
+.cta::after {
+  content: "→";
+  transition: transform 0.45s var(--ease-silk);
+}
+.cta:hover { color: var(--background); }
+.cta:hover::before { transform: translateY(0); }
+.cta:hover::after { transform: translateX(5px); }
+.cta:active { transform: scale(0.98); }
+.cta-solid { background: var(--foreground); color: var(--background); }
+.cta-solid::before { background: var(--accent); }
+.cta-solid:hover { color: var(--background); border-color: var(--accent); }
+.cta-light { border-color: var(--background); color: var(--background); }
+.cta-light::before { background: var(--background); }
+.cta-light:hover { color: var(--foreground); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+@media (max-width: 520px) { .cta-row .cta { width: 100%; justify-content: space-between; } }

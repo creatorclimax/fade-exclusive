@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { ScrollWordReveal } from "@/components/motion/EditorialMotion";
 import { GsapMarquee } from "@/components/motion/GsapScrollEffects";
 
@@ -42,8 +41,8 @@ export function PortfolioShowcase({ className }: { className?: string }) {
   return (
     <div className={className}>
       <section className="relative overflow-hidden">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-end gap-6 px-5 pt-16 sm:px-10 sm:pt-24 lg:grid-cols-12">
-          <div className="pb-16 lg:col-span-7 lg:pb-24">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-end gap-6 px-5 pt-8 sm:px-10 sm:pt-24 lg:grid-cols-12">
+          <div className="pb-8 lg:col-span-7 lg:pb-24">
             <p className="text-sm text-muted-foreground">The house</p>
             <h1 className="mt-4 text-6xl font-normal leading-[0.95] tracking-[-0.04em] sm:text-9xl">
               Fadé
@@ -51,19 +50,18 @@ export function PortfolioShowcase({ className }: { className?: string }) {
             <p className="mt-8 max-w-md text-xl leading-snug tracking-[-0.01em] sm:text-2xl">
               African luxury. Contemporary expression. Made by hand in Abuja.
             </p>
-            <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium">
-              <Link href="/shop" className="link-draw inline-flex min-h-11 items-center gap-2 py-3">
-                Shop the collection <ArrowRight className="h-4 w-4" strokeWidth={1.4} />
-              </Link>
-              <Link href="/custom-fit" className="link-draw min-h-11 py-3">Commission a custom fit</Link>
+            <div className="cta-row mt-10">
+              <Link href="/shop" className="cta cta-solid">Shop the collection</Link>
+              <Link href="/custom-fit" className="cta">Commission a custom fit</Link>
             </div>
           </div>
-          <div className="flex h-[70vh] items-end justify-center lg:col-span-5 lg:h-[82vh]">
+          <div className="relative flex h-[64vh] items-end justify-center lg:col-span-5 lg:h-[82vh]">
+            <span aria-hidden="true" className="absolute bottom-[6%] left-1/2 aspect-square w-[96%] -translate-x-1/2 rounded-full bg-surface" />
             <img
               src="/images/cutouts/senator-obsidian-kaftan.webp"
               alt="Model in a black chevron-seamed kaftan"
               data-parallax="0.06"
-              className="max-h-full w-auto object-contain"
+              className="relative max-h-full w-auto object-contain"
             />
           </div>
         </div>
@@ -131,9 +129,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
               </li>
             ))}
           </ol>
-          <Link href="/contact" className="link-draw mt-12 inline-flex min-h-11 items-center gap-2 text-sm font-medium">
-            Talk to the atelier <ArrowRight className="h-4 w-4" strokeWidth={1.4} />
-          </Link>
+          <Link href="/contact" className="cta mt-12">Talk to the atelier</Link>
         </div>
       </section>
     </div>

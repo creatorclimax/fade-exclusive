@@ -311,7 +311,7 @@ export function DepthTunnel() {
 
       <div className="absolute bottom-7 right-20 flex items-center gap-6 text-xs text-background/60 sm:right-24">
         <span className="hidden sm:inline">Scroll to walk · move to look around</span>
-        <Link href="/services" className="pointer-events-auto text-background underline underline-offset-4">
+        <Link href="/services" className="cta cta-light pointer-events-auto !min-h-11">
           The atelier
         </Link>
       </div>
