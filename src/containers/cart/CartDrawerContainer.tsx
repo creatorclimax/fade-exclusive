@@ -248,7 +248,7 @@ export function CartBagContents({
 
                   {/* Expanded Product Details Panel Inside the Bag */}
                   {isExpanded && (
-                    <div className="border border-border bg-surface p-3.5 text-xs space-y-2">
+                    <div className="bg-surface p-3.5 text-xs space-y-2">
                       {line.description && (
                         <p className="leading-relaxed text-foreground/90">
                           {line.description}
@@ -256,7 +256,7 @@ export function CartBagContents({
                       )}
                       {line.fabricNotes && (
                         <p className="text-[11px] text-muted-foreground">
-                          <strong className="uppercase tracking-wider text-foreground">
+                          <strong className="tracking-wider text-foreground">
                             Fabric:{" "}
                           </strong>
                           {line.fabricNotes}
@@ -264,7 +264,7 @@ export function CartBagContents({
                       )}
                       {line.fitNotes && (
                         <p className="text-[11px] text-muted-foreground">
-                          <strong className="uppercase tracking-wider text-foreground">
+                          <strong className="tracking-wider text-foreground">
                             Fit:{" "}
                           </strong>
                           {line.fitNotes}
@@ -283,7 +283,7 @@ export function CartBagContents({
                         <Link
                           href={`/shop/${line.productSlug}`}
                           onClick={onNavigateCheckout}
-                          className="inline-flex items-center gap-1 bg-obsidian px-3 py-1.5 text-[10px] font-semibold tracking-[0.01em] text-obsidian-foreground hover:bg-accent hover:text-accent-foreground"
+                          className="inline-flex items-center gap-1 bg-obsidian px-3 py-1.5 text-[10px] font-semibold tracking-[0.01em] text-foreground hover:bg-accent hover:text-accent-foreground"
                         >
                           <Eye className="h-3 w-3" />
                           <span>Open Full Product Page</span>
@@ -315,7 +315,7 @@ export function CartBagContents({
             placeholder="e.g. FADE10"
             value={couponInput}
             onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-            className="uppercase"
+            className=""
           />
           <Button
             type="button"

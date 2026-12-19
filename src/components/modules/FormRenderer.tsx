@@ -246,7 +246,7 @@ export function FormRenderer({
             return (
               <label
                 key={opt}
-                className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 border border-border bg-surface-elevated px-3.5 py-2 text-xs"
+                className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 border-t border-foreground px-3.5 py-2 text-xs"
               >
                 <input
                   type="checkbox"
@@ -334,7 +334,7 @@ export function FormRenderer({
           <div className="flex flex-wrap items-center gap-3">
             <label
               htmlFor={fieldId}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 border border-border bg-surface px-4 py-2 text-xs font-medium uppercase tracking-wider text-foreground hover:bg-muted"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 border border-border bg-surface px-4 py-2 text-xs font-medium tracking-wider text-foreground hover:bg-muted"
             >
               <Upload className="h-4 w-4 text-accent" />
               <span>
@@ -457,7 +457,7 @@ export function FormRenderer({
             <div
               key={field.key}
               className={cn(
-                "flex h-full flex-col justify-between border border-border bg-surface p-4",
+                "flex h-full flex-col justify-between bg-surface p-4",
                 colSpan,
               )}
             >

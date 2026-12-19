@@ -1,26 +1,7 @@
 "use client";
 
-import * as React from "react";
 import Link from "next/link";
-import {
-  Scissors,
-  Sparkles,
-  Users,
-  ShieldCheck,
-  Calendar,
-  MapPin,
-  ArrowRight,
-  CheckCircle2,
-} from "lucide-react";
-import {
-  EditorialReveal,
-  StaggerContainer,
-  StaggerItem,
-  StickyDeckCard,
-} from "@/components/motion/EditorialMotion";
-import { GsapParallaxFrame } from "@/components/motion/GsapScrollEffects";
-import { AtelierFabricCanvas } from "@/components/motion/AtelierFabricCanvas";
-import { AfricanHeritageBackdrop } from "@/components/motion/AfricanHeritageBackdrop";
+import { ArrowRight } from "lucide-react";
 import { AtelierFaqSection } from "@/components/modules/AtelierFaqSection";
 
 const ATELIER_SERVICES = [
@@ -38,9 +19,7 @@ const ATELIER_SERVICES = [
     ],
     ctaLabel: "Start Custom Commission",
     ctaHref: "/custom-fit",
-    icon: Scissors,
-    imageUrl:
-      "/images/garments/agbada-royal-alabaster.jpg",
+    imageUrl: "/images/cutouts/agbada-royal-alabaster.webp",
   },
   {
     number: "02",
@@ -56,9 +35,7 @@ const ATELIER_SERVICES = [
     ],
     ctaLabel: "Book Atelier Visit",
     ctaHref: "/contact",
-    icon: Calendar,
-    imageUrl:
-      "/images/garments/senator-obsidian-kaftan.jpg",
+    imageUrl: "/images/cutouts/senator-obsidian-kaftan.webp",
   },
   {
     number: "03",
@@ -74,9 +51,7 @@ const ATELIER_SERVICES = [
     ],
     ctaLabel: "Request Group Quote",
     ctaHref: "/custom-fit",
-    icon: Users,
-    imageUrl:
-      "/images/garments/fila-aso-oke-crown.jpg",
+    imageUrl: "/images/cutouts/senator-obsidian-kaftan.webp",
   },
   {
     number: "04",
@@ -92,9 +67,7 @@ const ATELIER_SERVICES = [
     ],
     ctaLabel: "Contact Atelier Care",
     ctaHref: "/contact",
-    icon: ShieldCheck,
-    imageUrl:
-      "/images/garments/modern-set-sand-tunic.jpg",
+    imageUrl: "/images/cutouts/modern-set-sand-tunic.webp",
   },
 ];
 
@@ -127,182 +100,75 @@ const PRODUCTION_UNITS = [
 
 export function AtelierServicesShowcase() {
   return (
-    <div className="space-y-0">
-      {/* HERO SECTION WITH THREE.JS WOVEN CANVAS */}
-      <section className="relative overflow-hidden bg-obsidian text-obsidian-foreground">
-        <AtelierFabricCanvas intensity={0.24} />
-        <AfricanHeritageBackdrop variant="rhythms-craft" tone="dark" />
-        <div className="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-8 sm:py-28">
-          <EditorialReveal className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-lg border border-obsidian-foreground/20 bg-obsidian/80 px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.01em] text-accent">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>ATELIER SERVICES &amp; BESPOKE CAPABILITIES</span>
-            </div>
-            <h1 className="font-serif text-4xl font-light leading-[1.06] tracking-[-0.015em] sm:text-6xl lg:text-7xl">
-              Beyond ready-to-wear:{" "}
-              <span className="italic text-accent">bespoke</span> Abuja
-              craftsmanship.
-            </h1>
-            <p className="max-w-2xl text-base leading-relaxed text-obsidian-foreground/80 sm:text-lg">
-              From single ceremonial commissions to full royal wedding parties
-              and private Abuja Atelier visits, every service is executed
-              100% in-house with complete traceability.
-            </p>
-            <div className="flex flex-wrap gap-4 pt-2">
-              <Link
-                href="/custom-fit"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-accent px-7 py-3 text-xs font-semibold tracking-[0.01em] text-accent-foreground transition-all duration-200 hover:opacity-90 active:scale-[0.98]"
-              >
-                <span>Commission Custom Fit</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/about"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-obsidian-foreground/30 px-7 py-3 text-xs font-semibold tracking-[0.01em] text-obsidian-foreground transition-all duration-200 hover:bg-obsidian-foreground hover:text-obsidian active:scale-[0.98]"
-              >
-                <MapPin className="h-4 w-4" />
-                <span>Explore Our Atelier</span>
-              </Link>
-            </div>
-          </EditorialReveal>
-        </div>
-      </section>
-
-      {/* SOFT TONAL TRANSITION: OBSIDIAN -> BACKGROUND */}
-      <div className="section-fade-obsidian-to-bg h-16 w-full" aria-hidden="true" />
-
-      {/* 4 CORE SERVICES (CAPE FARMS SERVICES ARCHITECTURE + NEKO STICKY CARDS) */}
-      <section className="bg-background py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <EditorialReveal className="max-w-2xl space-y-3">
-            <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
-              HOW WE SERVE OUR CLIENTS
-            </p>
-            <h2 className="font-serif text-3xl font-light sm:text-5xl">
-              Four pillars of <span className="italic text-accent">tailored</span>{" "}
-              service.
-            </h2>
-          </EditorialReveal>
-
-          <div className="mt-12 space-y-8">
-            {ATELIER_SERVICES.map((service, idx) => {
-              const Icon = service.icon;
-              return (
-                <StickyDeckCard
-                  key={service.number}
-                  index={idx}
-                  className="overflow-hidden p-6 sm:p-8 lg:p-10"
-                >
-                  <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-                    <div className="lg:col-span-7 space-y-5">
-                      <div className="flex items-center gap-3">
-                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-obsidian text-accent">
-                          <Icon className="h-5 w-5" />
-                        </span>
-                        <div>
-                          <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
-                            {service.number} • {service.tag}
-                          </p>
-                          <h3 className="font-serif text-2xl font-normal text-foreground sm:text-3xl">
-                            {service.title}
-                          </h3>
-                        </div>
-                      </div>
-
-                      <p className="text-sm leading-relaxed text-muted-foreground">
-                        {service.description}
-                      </p>
-
-                      <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                        {service.deliverables.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-2.5 text-xs leading-relaxed text-foreground/90"
-                          >
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <div className="pt-2">
-                        <Link
-                          href={service.ctaHref}
-                          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-primary px-6 py-2.5 text-xs font-semibold tracking-[0.01em] text-primary-foreground transition-all duration-200 hover:bg-accent active:scale-[0.98]"
-                        >
-                          <span>{service.ctaLabel}</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
-                      </div>
-                    </div>
-
-                    <div className="lg:col-span-5">
-                      <GsapParallaxFrame className="aspect-[4/3] w-full border border-border bg-surface">
-                        <img
-                          src={service.imageUrl}
-                          alt={service.title}
-                          loading="lazy"
-                          className="h-full w-full object-cover"
-                        />
-                      </GsapParallaxFrame>
-                    </div>
-                  </div>
-                </StickyDeckCard>
-              );
-            })}
+    <div>
+      <section className="relative">
+        <div className="mx-auto max-w-[1440px] px-5 pb-16 pt-16 sm:px-10 sm:pb-24 sm:pt-28">
+          <p className="text-sm text-muted-foreground">Atelier services</p>
+          <h1 className="mt-4 max-w-[16ch] text-5xl font-normal leading-[0.98] tracking-[-0.035em] sm:text-8xl">
+            Beyond ready-to-wear.
+          </h1>
+          <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground">
+            From a single ceremonial commission to a full wedding party, every service is carried out in-house in Abuja, with complete traceability.
+          </p>
+          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium">
+            <Link href="/custom-fit" className="link-draw min-h-11 py-3">Commission a custom fit</Link>
+            <Link href="/about" className="link-draw min-h-11 py-3">About the atelier</Link>
           </div>
         </div>
       </section>
 
-      {/* SOFT TONAL TRANSITION: BACKGROUND -> SURFACE */}
-      <div className="section-fade-bg-to-surface h-14 w-full" aria-hidden="true" />
-
-      {/* OUR ATELIER PRODUCTION UNITS (INSPIRED BY CAPE FARMS "OUR FARMS" TRACEABILITY) */}
-      <section className="relative overflow-hidden bg-surface py-16 sm:py-24">
-        <AfricanHeritageBackdrop variant="nok-earth" tone="light" />
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
-          <EditorialReveal className="flex flex-wrap items-end justify-between gap-6 border-b border-border/70 pb-8">
-            <div className="max-w-2xl space-y-3">
-              <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
-                100% IN-HOUSE • ZERO THIRD-PARTY AGGREGATION
-              </p>
-              <h2 className="font-serif text-3xl font-light sm:text-5xl">
-                Inside our Abuja <span className="italic text-accent">Atelier</span>{" "}
-                units.
+      {ATELIER_SERVICES.map((service, idx) => (
+        <section key={service.number} className={idx % 2 === 0 ? "bg-surface" : "bg-background"}>
+          <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-end gap-10 px-5 sm:px-10 lg:grid-cols-12">
+            <div className={`py-16 sm:py-24 lg:col-span-7 ${idx % 2 === 0 ? "" : "lg:order-2 lg:pl-12"}`} data-reveal>
+              <span className="tabular text-sm text-accent">{service.number}</span>
+              <h2 className="mt-3 max-w-[18ch] text-3xl font-normal leading-[1.05] tracking-[-0.03em] sm:text-5xl">
+                {service.title}
               </h2>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
+                {service.description}
+              </p>
+              <ul className="mt-8 max-w-xl border-t border-border">
+                {service.deliverables.map((item) => (
+                  <li key={item} className="border-b border-border py-3 text-sm">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <Link href={service.ctaHref} className="link-draw mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium">
+                {service.ctaLabel} <ArrowRight className="h-4 w-4" strokeWidth={1.4} />
+              </Link>
             </div>
-            <p className="max-w-md text-xs leading-relaxed text-muted-foreground">
-              Every garment passes through four dedicated in-house craft units
-              in Abuja, Nigeria.
-            </p>
-          </EditorialReveal>
+            <div className={`flex h-[60vh] items-end justify-center overflow-hidden lg:col-span-5 lg:h-[78vh] ${idx % 2 === 0 ? "" : "lg:order-1"}`}>
+              <img
+                src={service.imageUrl}
+                alt=""
+                loading="lazy"
+                data-parallax="0.08"
+                className="max-h-[92%] w-auto object-contain"
+              />
+            </div>
+          </div>
+        </section>
+      ))}
 
-          <StaggerContainer className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PRODUCTION_UNITS.map((unit) => (
-              <StaggerItem key={unit.code}>
-                <div className="flex h-full flex-col justify-between rounded-lg border border-border bg-surface-elevated p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60">
-                  <div className="space-y-3">
-                    <span className="inline-block rounded-lg bg-surface px-2.5 py-1 text-[10px] font-semibold tracking-[0.01em] text-accent">
-                      {unit.code}
-                    </span>
-                    <h3 className="font-serif text-xl font-normal text-foreground">
-                      {unit.name}
-                    </h3>
-                    <p className="text-xs leading-relaxed text-muted-foreground">
-                      {unit.detail}
-                    </p>
-                  </div>
-                </div>
-              </StaggerItem>
+      <section className="py-20 sm:py-28">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
+          <h2 className="max-w-[16ch] text-4xl font-normal leading-[1.02] tracking-[-0.03em] sm:text-6xl" data-reveal>
+            Inside the atelier
+          </h2>
+          <div className="mt-14 grid grid-cols-1 border-t border-border md:grid-cols-2">
+            {PRODUCTION_UNITS.map((u) => (
+              <div key={u.code} data-reveal className="border-b border-border py-8 md:pr-12">
+                <p className="tabular text-sm text-accent">{u.code}</p>
+                <h3 className="mt-2 text-xl font-normal tracking-[-0.01em]">{u.name}</h3>
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">{u.detail}</p>
+              </div>
             ))}
-          </StaggerContainer>
+          </div>
         </div>
       </section>
 
-      {/* SOFT TONAL TRANSITION: SURFACE -> BACKGROUND */}
-      <div className="section-fade-surface-to-bg h-14 w-full" aria-hidden="true" />
-
-      {/* FAQ SECTION */}
       <AtelierFaqSection />
     </div>
   );

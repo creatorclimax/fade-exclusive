@@ -50,7 +50,7 @@ function DynamicFormSection({
 
   if (submittedRef) {
     return (
-      <div className="border border-border bg-surface p-8 text-center space-y-4">
+      <div className="bg-surface p-8 text-center space-y-4">
         <CheckCircle2 className="mx-auto h-10 w-10 text-success" />
         <p className="text-xs font-semibold tracking-[0.01em] text-accent">
           REFERENCE: {submittedRef.referenceNumber}
@@ -163,7 +163,7 @@ export function CustomFitContainer() {
           <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
             ATELIER BESPOKE SERVICE
           </p>
-          <h1 className="font-serif text-4xl font-normal uppercase sm:text-5xl">
+          <h1 className="font-serif text-4xl font-normal sm:text-5xl">
             Custom Fit &amp; Bespoke Commissions
           </h1>
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -176,7 +176,7 @@ export function CustomFitContainer() {
             <div className="flex items-start gap-3">
               <Scissors className="mt-0.5 h-4 w-4 text-accent shrink-0" />
               <div>
-                <h3 className="text-xs font-semibold uppercase tracking-wider">
+                <h3 className="text-xs font-semibold tracking-wider">
                   1. Submit Your Proportions &amp; Occasion
                 </h3>
                 <p className="mt-1 text-xs text-muted-foreground">
@@ -188,7 +188,7 @@ export function CustomFitContainer() {
             <div className="flex items-start gap-3">
               <Sparkles className="mt-0.5 h-4 w-4 text-accent shrink-0" />
               <div>
-                <h3 className="text-xs font-semibold uppercase tracking-wider">
+                <h3 className="text-xs font-semibold tracking-wider">
                   2. Receive Your Tailored Quote &amp; Deposit Link
                 </h3>
                 <p className="mt-1 text-xs text-muted-foreground">
@@ -200,7 +200,7 @@ export function CustomFitContainer() {
             <div className="flex items-start gap-3">
               <ShieldCheck className="mt-0.5 h-4 w-4 text-accent shrink-0" />
               <div>
-                <h3 className="text-xs font-semibold uppercase tracking-wider">
+                <h3 className="text-xs font-semibold tracking-wider">
                   3. Hand-Crafted in Abuja &amp; Delivered Worldwide
                 </h3>
                 <p className="mt-1 text-xs text-muted-foreground">
@@ -212,7 +212,7 @@ export function CustomFitContainer() {
           </div>
         </div>
 
-        <div className="lg:col-span-8 rounded-lg border border-border bg-surface-elevated p-6 sm:p-10">
+        <div className="lg:col-span-8 border-t border-foreground pt-6 sm:pt-10">
           <h2 className="mb-2 font-serif text-2xl font-normal">
             Bespoke Commission Form
           </h2>
@@ -240,7 +240,7 @@ export function ContactContainer() {
           <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
             CLIENT CONCIERGE &amp; SHOWROOM
           </p>
-          <h1 className="font-serif text-4xl font-normal uppercase sm:text-5xl">
+          <h1 className="font-serif text-4xl font-normal sm:text-5xl">
             Contact The Atelier
           </h1>
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -252,7 +252,7 @@ export function ContactContainer() {
             <div className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-4 w-4 text-accent" />
               <div>
-                <p className="font-semibold uppercase tracking-wider">
+                <p className="font-semibold tracking-wider">
                   Abuja Flagship Atelier
                 </p>
                 <p className="mt-1 text-muted-foreground">
@@ -263,7 +263,7 @@ export function ContactContainer() {
             <div className="flex items-start gap-3">
               <Mail className="mt-0.5 h-4 w-4 text-accent" />
               <div>
-                <p className="font-semibold uppercase tracking-wider">
+                <p className="font-semibold tracking-wider">
                   Direct Concierge Email
                 </p>
                 <p className="mt-1 text-muted-foreground">
@@ -274,7 +274,7 @@ export function ContactContainer() {
             <div className="flex items-start gap-3">
               <MessageCircle className="mt-0.5 h-4 w-4 text-accent" />
               <div>
-                <p className="font-semibold uppercase tracking-wider">
+                <p className="font-semibold tracking-wider">
                   WhatsApp Concierge
                 </p>
                 <p className="mt-1 text-muted-foreground">+234 809 000 3233</p>
@@ -283,7 +283,7 @@ export function ContactContainer() {
           </div>
         </div>
 
-        <div className="lg:col-span-7 rounded-lg border border-border bg-surface-elevated p-6 sm:p-10">
+        <div className="lg:col-span-7 border-t border-foreground pt-6 sm:pt-10">
           <h2 className="mb-4 font-serif text-2xl font-normal">
             Send an Inquiry
           </h2>

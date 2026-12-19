@@ -148,11 +148,16 @@ export function ImmersiveLayer() {
     let timer = 0;
     const mo = new MutationObserver(() => {
       window.clearTimeout(timer);
-      timer = window.setTimeout(arm, 120);
+      timer = window.setTimeout(() => {
+        arm();
+        ScrollTrigger.refresh();
+      }, 120);
     });
     mo.observe(document.body, { childList: true, subtree: true });
     arm();
+    const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 600);
     return () => {
+      window.clearTimeout(refresh);
       window.clearTimeout(timer);
       mo.disconnect();
       ctx.revert();

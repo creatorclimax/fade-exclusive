@@ -30,7 +30,7 @@ export function PressContainer() {
         <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
           CULTURAL RECOGNITION
         </p>
-        <h1 className="mt-2 font-serif text-4xl font-normal uppercase sm:text-5xl">
+        <h1 className="mt-2 font-serif text-4xl font-normal sm:text-5xl">
           Press &amp; Editorial Archive
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
@@ -85,7 +85,7 @@ export function ContentPageContainer({ slug }: { slug: string }) {
         <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
           FADÉ EXCLUSIVES ATELIER
         </p>
-        <h1 className="mt-2 font-serif text-4xl font-normal uppercase sm:text-5xl">
+        <h1 className="mt-2 font-serif text-4xl font-normal sm:text-5xl">
           {page.title}
         </h1>
         {page.subtitle && (
@@ -193,7 +193,7 @@ export function SizeGuidePageContainer() {
         <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
           ARCHITECTURAL PROPORTIONS
         </p>
-        <h1 className="mt-2 font-serif text-4xl font-normal uppercase sm:text-5xl">
+        <h1 className="mt-2 font-serif text-4xl font-normal sm:text-5xl">
           Size &amp; Fit Guide
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
@@ -205,12 +205,12 @@ export function SizeGuidePageContainer() {
 
       <DataTable columns={SIZE_GUIDE_COLUMNS} data={SIZE_GUIDE_ROWS} />
 
-      <div className="flex flex-wrap items-center justify-between gap-6 border border-border bg-obsidian p-8 text-obsidian-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-6 bg-surface p-8 text-foreground">
         <div>
-          <h2 className="font-serif text-2xl font-normal uppercase">
+          <h2 className="font-serif text-2xl font-normal ">
             Prefer Bespoke Measurements?
           </h2>
-          <p className="mt-1 text-xs text-obsidian-foreground/80">
+          <p className="mt-1 text-xs text-muted-foreground">
             Submit your individual chest, shoulder, sleeve, and height
             measurements for a custom-cut garment.
           </p>
@@ -265,12 +265,12 @@ export function CartPageContainer() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8">
-      <h1 className="border-b border-border pb-6 font-serif text-3xl font-normal uppercase sm:text-4xl">
+      <h1 className="border-b border-border pb-6 font-serif text-3xl font-normal sm:text-4xl">
         Your Shopping Bag
       </h1>
 
       <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12">
-        <div className="divide-y divide-border border border-border bg-surface-elevated p-6 lg:col-span-8">
+        <div className="divide-y divide-border border-t border-foreground pt-6 lg:col-span-8">
           {(preview?.lines ?? []).map((line) => {
             const isExpanded = expandedVariantIds.includes(line.variantId);
             const variantChoices = line.variants ?? [];
@@ -396,7 +396,7 @@ export function CartPageContainer() {
                 </div>
 
                 {isExpanded && (
-                  <div className="border border-border bg-surface p-4 text-xs space-y-2">
+                  <div className="bg-surface p-4 text-xs space-y-2">
                     {line.description && (
                       <p className="leading-relaxed text-foreground/90">
                         {line.description}
@@ -404,7 +404,7 @@ export function CartPageContainer() {
                     )}
                     {line.fabricNotes && (
                       <p className="text-[11px] text-muted-foreground">
-                        <strong className="uppercase tracking-wider text-foreground">
+                        <strong className="tracking-wider text-foreground">
                           Fabric &amp; Provenance:{" "}
                         </strong>
                         {line.fabricNotes}
@@ -412,7 +412,7 @@ export function CartPageContainer() {
                     )}
                     {line.fitNotes && (
                       <p className="text-[11px] text-muted-foreground">
-                        <strong className="uppercase tracking-wider text-foreground">
+                        <strong className="tracking-wider text-foreground">
                           Silhouette &amp; Fit:{" "}
                         </strong>
                         {line.fitNotes}
@@ -426,8 +426,8 @@ export function CartPageContainer() {
         </div>
 
         <div className="lg:col-span-4">
-          <div className="space-y-4 border border-border bg-surface p-6">
-            <h2 className="border-b border-border pb-3 font-serif text-xl uppercase">
+          <div className="space-y-4 bg-surface p-6">
+            <h2 className="border-b border-border pb-3 font-serif text-xl ">
               Bag Summary
             </h2>
             {preview && (

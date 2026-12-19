@@ -84,7 +84,7 @@ export function AtelierFaqSection({
               50% bespoke deposits, measurements, and worldwide dispatch.
             </p>
 
-            <div className="rounded-lg border border-border bg-surface-elevated p-6 space-y-4">
+            <div className="border-t border-foreground pt-6 space-y-4">
               <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
                 DIRECT ATELIER CONCIERGE
               </p>

@@ -231,7 +231,7 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
 
             {product.type === "made_to_order" && (
               <div className="mt-3 border border-accent/40 bg-surface p-3.5 text-xs">
-                <p className="flex items-center gap-2 font-semibold uppercase tracking-wider text-accent">
+                <p className="flex items-center gap-2 font-semibold tracking-wider text-accent">
                   <Clock className="h-4 w-4" />
                   <span>
                     Made-to-Order • {product.leadTimeDays ?? 14} Days Production Lead Time
@@ -321,8 +321,8 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
             </Button>
           </div>
 
-          <div className="border border-border bg-surface p-4 text-xs">
-            <p className="font-semibold uppercase tracking-wider">
+          <div className="bg-surface p-4 text-xs">
+            <p className="font-semibold tracking-wider">
               Need Bespoke Measurements?
             </p>
             <p className="mt-1 text-muted-foreground">
@@ -331,7 +331,7 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
             </p>
             <Link
               href={`/custom-fit?product=${encodeURIComponent(product.name)}`}
-              className="mt-2 inline-block font-semibold uppercase tracking-wider text-accent underline underline-offset-4"
+              className="mt-2 inline-block font-semibold tracking-wider text-accent underline underline-offset-4"
             >
               Request Custom Fit for this Piece →
             </Link>
@@ -382,7 +382,7 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
       {/* RELATED PIECES */}
       {product.relatedProducts.length > 0 && (
         <section className="mt-20 border-t border-border pt-14">
-          <h2 className="font-serif text-2xl font-normal uppercase tracking-wide sm:text-3xl">
+          <h2 className="font-serif text-2xl font-normal tracking-wide sm:text-3xl">
             Complete The Look
           </h2>
           <div className="mt-8">
@@ -425,7 +425,7 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
           description={product.sizeGuide.notesMarkdown}
           maxWidthClass="max-w-2xl"
         >
-          <div className="border border-border bg-surface-elevated">
+          <div className="border-t border-foreground">
             <Table>
               <TableHeader>
                 <TableRow>
