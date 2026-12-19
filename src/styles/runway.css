@@ -111,22 +111,43 @@
   opacity: 0;
   visibility: hidden;
 }
-.rw__plate {
+.rw__figure {
   position: relative;
   height: var(--rw-model-h);
-  aspect-ratio: 3 / 4;
-  background: #e9e7e2;
-  /* tinted offset shadow: one light source, high and slightly left */
-  box-shadow: 0 34px 38px -26px rgb(21 20 19 / 0.42);
+  /* cut-outs stand directly on the page: no plate, no frame */
 }
-.rw__plate img {
+.rw__figure img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 12%;
+  object-fit: contain;
+  object-position: 50% 100%;
   pointer-events: none;
+}
+.rw__figure.is-cropped img,
+.rw__lb-model.is-cropped img {
+  -webkit-mask-image: var(--cutout-fade);
+  mask-image: var(--cutout-fade);
+}
+/* contact shadow: a blurred solid ellipse on the floor */
+.rw__shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 150%;
+  height: 7%;
+  min-height: 12px;
+  max-height: 40px;
+  border-radius: 50%;
+  background: rgb(21 20 19 / 0.28);
+  filter: blur(14px);
+  transform: translate(-50%, 55%);
+  pointer-events: none;
+}
+.rw__figure.is-cropped .rw__shadow,
+.rw__lb-model.is-cropped .rw__shadow {
+  display: none;
 }
 .rw__hit {
   position: absolute;
@@ -1040,7 +1061,6 @@
   position: relative;
   height: 100%;
   max-width: 100%;
-  aspect-ratio: 3 / 4;
   cursor: default;
   clip-path: inset(0 0 100% 0);
   transform: translateY(24px) scale(0.96);
@@ -1055,7 +1075,8 @@
 .rw__lb-model img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: 50% 100%;
   display: block;
   pointer-events: none;
 }

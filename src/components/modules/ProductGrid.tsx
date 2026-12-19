@@ -128,7 +128,7 @@ export function ProductGrid({
             {isFetchingNextPage ? "Loading Pieces..." : "Load More Pieces"}
           </Button>
         ) : (
-          <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="text-xs tracking-[0.01em] text-muted-foreground">
             Showing all {items.length} atelier piece{items.length === 1 ? "" : "s"}
           </p>
         )}

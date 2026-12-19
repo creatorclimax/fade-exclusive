@@ -73,7 +73,7 @@ export function AtelierFaqSection({
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left Sticky Editorial Header + Direct Concierge Card (Cape Farms / Sol pattern) */}
           <EditorialReveal className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
+            <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
               {eyebrow}
             </p>
             <h2 className="font-serif text-4xl font-light leading-[1.08] tracking-[-0.015em] text-foreground sm:text-5xl">
@@ -85,7 +85,7 @@ export function AtelierFaqSection({
             </p>
 
             <div className="rounded-lg border border-border bg-surface-elevated p-6 space-y-4">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-accent">
+              <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
                 DIRECT ATELIER CONCIERGE
               </p>
               <p className="font-serif text-xl text-foreground">
@@ -98,14 +98,14 @@ export function AtelierFaqSection({
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-primary-foreground transition-all duration-200 hover:bg-accent active:scale-[0.98]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-xs font-semibold tracking-[0.01em] text-primary-foreground transition-all duration-200 hover:bg-accent active:scale-[0.98]"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   <span>Contact Concierge</span>
                 </Link>
                 <Link
                   href="/custom-fit"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-border bg-background px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-foreground transition-all duration-200 hover:border-accent hover:text-accent active:scale-[0.98]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-border bg-background px-5 py-2.5 text-xs font-semibold tracking-[0.01em] text-foreground transition-all duration-200 hover:border-accent hover:text-accent active:scale-[0.98]"
                 >
                   <Mail className="h-3.5 w-3.5" />
                   <span>Book Fitting</span>
@@ -139,7 +139,7 @@ export function AtelierFaqSection({
                   >
                     <div className="space-y-1">
                       {item.category && (
-                        <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
+                        <span className="block text-[10px] font-semibold tracking-[0.01em] text-accent">
                           {item.category}
                         </span>
                       )}

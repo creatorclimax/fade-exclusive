@@ -2,25 +2,20 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion } from "motion/react";
-import { ArrowLeft, ArrowRight, Copy, Check } from "lucide-react";
+import { Copy, Check } from "lucide-react";
 import { toast } from "sonner";
 import { usePublicBanners } from "@/services/banners/banners.hooks";
 import { useProductsInfinite } from "@/services/products/products.hooks";
-import { useCollectionsInfinite } from "@/services/collections/collections.hooks";
 import { usePublicPress } from "@/services/content/content.hooks";
 import { useCartStore } from "@/stores/cart.store";
-import { useUiStore } from "@/stores/ui.store";
 import { BannerBar } from "@/components/modules/BannerBar";
-import { ProductGrid } from "@/components/modules/ProductGrid";
+import { AtelierJourney } from "@/components/immersive/AtelierJourney";
 import { RunwaySection } from "@/components/modules/RunwaySection";
 import type { QuickAddPayload } from "@/components/molecules/ProductCard";
-import { CollectionCard } from "@/components/molecules/CollectionCard";
 import { PressCard } from "@/components/molecules/PressCard";
 import { AtelierFaqSection } from "@/components/modules/AtelierFaqSection";
 import {
   EditorialReveal,
-  LUXURY_EASE,
   ScrollWordReveal,
   StaggerContainer,
   StaggerItem,
@@ -73,36 +68,18 @@ export function HomeContainer() {
   const {
     data: productsData,
     isLoading: productsLoading,
-    isError: productsError,
   } = useProductsInfinite({
     limit: 12,
   });
-  const { data: collectionsData } = useCollectionsInfinite({ limit: 3 });
   const { data: pressItems = [] } = usePublicPress();
 
   const promoStrip = banners.find((b) => b.type === "promo_strip");
   const allProducts = productsData?.pages.flatMap((p) => p.items) ?? [];
-  const featuredProducts = allProducts.slice(0, 6);
-  const collections = collectionsData?.pages.flatMap((p) => p.items) ?? [];
 
   const addItem = useCartStore((s) => s.addItem);
-  const favoriteProductIds = useCartStore((s) => s.favoriteProductIds);
-  const toggleFavorite = useCartStore((s) => s.toggleFavorite);
-  const setCartDrawerOpen = useUiStore((s) => s.setCartDrawerOpen);
 
   const [activeStepIndex, setActiveStepIndex] = React.useState(0);
   const [copiedCode, setCopiedCode] = React.useState(false);
-  const lookbookTrackRef = React.useRef<HTMLDivElement | null>(null);
-
-  const scrollLookbooks = (direction: "prev" | "next") => {
-    const el = lookbookTrackRef.current;
-    if (!el) return;
-    const step = Math.min(540, Math.round(el.clientWidth * 0.8));
-    el.scrollBy({
-      left: direction === "next" ? step : -step,
-      behavior: "smooth",
-    });
-  };
 
   const handleCopyPrivilegeCode = () => {
     navigator.clipboard?.writeText("FADE10").catch(() => undefined);
@@ -123,24 +100,6 @@ export function HomeContainer() {
         imageUrlHint: payload.imageUrl,
       }),
     );
-    const first = payloads[0];
-    toast.success(
-      payloads.length === 1 && first
-        ? `Added ${first.productName} (${first.variantLabel}) to your bag.`
-        : `Added ${payloads.length} pieces to your bag.`,
-    );
-    setCartDrawerOpen(true);
-  };
-
-  const handleQuickAdd = (payload: QuickAddPayload) => handleAddItems([payload]);
-
-  const handleToggleFavorite = (productId: string, productName: string) => {
-    const added = toggleFavorite(productId);
-    toast.success(
-      added
-        ? `Saved ${productName} to your favorites.`
-        : `Removed ${productName} from favorites.`,
-    );
   };
 
   return (
@@ -158,38 +117,11 @@ export function HomeContainer() {
         <GsapMarquee
           items={MARQUEE_PILLARS}
           speed={30}
-          itemClassName="text-[11px] font-medium uppercase tracking-[0.22em] text-foreground"
+          itemClassName="text-[11px] font-medium tracking-[0.01em] text-foreground"
         />
       </div>
 
-      {/* FEATURED PIECES */}
-      <section className="py-20 sm:py-28">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
-          <EditorialReveal className="flex flex-wrap items-end justify-between gap-6">
-            <h2 className="max-w-[16ch] text-4xl font-normal leading-[1.02] tracking-[-0.03em] sm:text-6xl">
-              The 2026 pieces
-            </h2>
-            <Link
-              href="/shop"
-              className="group inline-flex min-h-11 items-center gap-3 text-sm font-medium"
-            >
-              <span className="link-draw">Shop the full collection</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(.2,1.6,.4,1)] group-hover:translate-x-1" strokeWidth={1.4} />
-            </Link>
-          </EditorialReveal>
-
-          <div className="mt-12 sm:mt-16">
-            <ProductGrid
-              items={featuredProducts}
-              isLoading={productsLoading}
-              isError={productsError}
-              favoriteProductIds={favoriteProductIds}
-              onToggleFavorite={handleToggleFavorite}
-              onQuickAdd={handleQuickAdd}
-            />
-          </div>
-        </div>
-      </section>
+      <AtelierJourney />
 
       {/* MANIFESTO: asymmetric split, image bleeds to the edge */}
       <section className="bg-surface">
@@ -251,7 +183,7 @@ export function HomeContainer() {
                 className="group flex w-full max-w-sm cursor-pointer items-center justify-between border border-foreground px-5 py-4 text-left transition-colors duration-300 hover:bg-foreground hover:text-background"
               >
                 <span>
-                  <span className="block text-[10px] uppercase tracking-[0.16em] opacity-60">
+                  <span className="block text-[10px] tracking-[0.01em] opacity-60">
                     First commission, 10% off ready-to-wear
                   </span>
                   <span className="mt-1 block font-mono text-sm tracking-[0.18em]">
@@ -304,62 +236,6 @@ export function HomeContainer() {
           </div>
         </div>
       </section>
-
-      {/* LOOKBOOKS */}
-      {collections.length > 0 && (
-        <section className="border-t border-border py-20 sm:py-28">
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
-            <EditorialReveal className="flex flex-wrap items-end justify-between gap-6">
-              <h2 className="text-4xl font-normal leading-[1.02] tracking-[-0.03em] sm:text-6xl">
-                Lookbooks
-              </h2>
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => scrollLookbooks("prev")}
-                  aria-label="Scroll lookbooks left"
-                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center transition-transform duration-500 ease-[cubic-bezier(.2,1.6,.4,1)] hover:-translate-x-1"
-                >
-                  <ArrowLeft className="h-5 w-5" strokeWidth={1.3} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollLookbooks("next")}
-                  aria-label="Scroll lookbooks right"
-                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center transition-transform duration-500 ease-[cubic-bezier(.2,1.6,.4,1)] hover:translate-x-1"
-                >
-                  <ArrowRight className="h-5 w-5" strokeWidth={1.3} />
-                </button>
-                <Link href="/collections" className="link-draw ml-4 min-h-11 py-3 text-sm font-medium">
-                  All lookbooks
-                </Link>
-              </div>
-            </EditorialReveal>
-
-            <div
-              ref={lookbookTrackRef}
-              className="mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 scroll-smooth scrollbar-luxury"
-            >
-              {collections.map((col, idx) => (
-                <motion.div
-                  key={col.id}
-                  initial={{ opacity: 0, x: 24 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{
-                    duration: 0.6,
-                    delay: Math.min(idx * 0.08, 0.24),
-                    ease: LUXURY_EASE,
-                  }}
-                  className="w-[86vw] shrink-0 snap-start sm:w-[460px] lg:w-[520px]"
-                >
-                  <CollectionCard {...col} className="h-full" />
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* PRESS */}
       {pressItems.length > 0 && (

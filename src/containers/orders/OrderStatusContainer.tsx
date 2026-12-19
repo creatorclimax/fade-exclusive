@@ -59,7 +59,7 @@ export function OrderStatusContainer({ token }: { token: string }) {
       <div className="border border-border bg-obsidian p-6 text-obsidian-foreground sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-obsidian-foreground/20 pb-6">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-accent">
+            <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
               ATELIER ORDER &amp; PAYMENT INSTRUCTIONS
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -74,7 +74,7 @@ export function OrderStatusContainer({ token }: { token: string }) {
           {order.latestReceiptToken && (
             <Link
               href={`/receipt/${order.latestReceiptToken}`}
-              className="inline-flex min-h-11 items-center gap-2 bg-accent px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent-foreground"
+              className="inline-flex min-h-11 items-center gap-2 bg-accent px-5 py-2.5 text-xs font-semibold tracking-[0.01em] text-accent-foreground"
             >
               <FileText className="h-4 w-4" />
               <span>View Official Receipt</span>
@@ -165,7 +165,7 @@ export function OrderStatusContainer({ token }: { token: string }) {
                   className="border border-border bg-surface p-5 space-y-3"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                    <span className="text-xs font-semibold tracking-[0.01em] text-accent">
                       {bank.label}
                     </span>
                     <span className="text-xs font-semibold">{bank.bankName}</span>
@@ -223,7 +223,7 @@ export function OrderStatusContainer({ token }: { token: string }) {
                 href={order.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 bg-primary px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground hover:opacity-90"
+                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 bg-primary px-6 py-3 text-xs font-semibold tracking-[0.01em] text-primary-foreground hover:opacity-90"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Send Payment Receipt on WhatsApp</span>

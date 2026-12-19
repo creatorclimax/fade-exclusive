@@ -121,7 +121,7 @@ const SelectContent = React.forwardRef<
       <SelectPrimitive.Popup
         ref={ref}
         className={cn(
-          "z-50 max-h-72 min-w-[var(--anchor-width)] overflow-y-auto border border-accent bg-surface-elevated p-1 text-foreground shadow-xl outline-none",
+          "z-50 max-h-72 min-w-[var(--anchor-width)] overflow-y-auto border border-accent bg-surface-elevated p-1 text-foreground outline-none",
           className,
         )}
         {...props}
@@ -144,7 +144,7 @@ const SelectLabel = React.forwardRef<
   <SelectPrimitive.GroupLabel
     ref={ref}
     className={cn(
-      "px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground",
+      "px-3 py-1.5 text-[10px] font-semibold tracking-[0.01em] text-muted-foreground",
       className,
     )}
     {...props}

@@ -1,12 +1,12 @@
 "use client";
 
+import { GlassPanel } from "@/components/immersive/GlassPanel";
 import * as React from "react";
 import Link from "next/link";
 import { Ruler, Clock, ShieldCheck, ShoppingBag, ArrowLeft, Heart } from "lucide-react";
 import { toast } from "sonner";
 import { useProductDetail } from "@/services/products/products.hooks";
 import { useCartStore } from "@/stores/cart.store";
-import { useUiStore } from "@/stores/ui.store";
 import { Price } from "@/components/atoms/Price";
 import { StatusBadge } from "@/components/atoms/StatusBadge";
 import { SizeSelector } from "@/components/molecules/SizeSelector";
@@ -31,7 +31,6 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
   const addItem = useCartStore((s) => s.addItem);
   const favoriteProductIds = useCartStore((s) => s.favoriteProductIds);
   const toggleFavorite = useCartStore((s) => s.toggleFavorite);
-  const setCartDrawerOpen = useUiStore((s) => s.setCartDrawerOpen);
 
   const handleQuickAdd = (payload: QuickAddPayload) => {
     addItem({
@@ -43,10 +42,6 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
       variantLabelHint: payload.variantLabel,
       imageUrlHint: payload.imageUrl,
     });
-    toast.success(
-      `Added ${payload.productName} (${payload.variantLabel}) to your shopping bag.`,
-    );
-    setCartDrawerOpen(true);
   };
 
   const handleToggleFavorite = (productId: string, productName: string) => {
@@ -61,6 +56,7 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
   const [selectedVariantId, setSelectedVariantId] = React.useState<string>("");
   const [selectedImageIdx, setSelectedImageIdx] = React.useState(0);
   const [qty, setQty] = React.useState(1);
+  const [justAdded, setJustAdded] = React.useState(false);
   const [sizeGuideOpen, setSizeGuideOpen] = React.useState(false);
 
   React.useEffect(() => {
@@ -130,8 +126,8 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
       imageUrlHint: product.primaryImage.url,
     });
 
-    toast.success(`Added ${product.name} (${activeVariant.label}) to bag.`);
-    setCartDrawerOpen(true);
+    setJustAdded(true);
+    window.setTimeout(() => setJustAdded(false), 1900);
   };
 
   // JSON-LD Product Schema (Section 18)
@@ -162,7 +158,7 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
       <div className="mb-6">
         <Link
           href="/shop"
-          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground"
+          className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.01em] text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to 2026 Catalog</span>
@@ -179,7 +175,7 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
               className="h-full w-full object-cover"
             />
             {product.activeOfferLabel && (
-              <div className="absolute left-4 top-4 bg-accent px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent-foreground">
+              <div className="absolute left-4 top-4 bg-accent px-3 py-1.5 text-xs font-semibold tracking-[0.01em] text-accent-foreground">
                 {product.activeOfferLabel}
               </div>
             )}
@@ -210,10 +206,11 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
         </div>
 
         {/* RIGHT DETAILS */}
-        <div className="lg:col-span-5 space-y-6">
+        <GlassPanel outerClassName="lg:col-span-5 lg:sticky lg:top-28 lg:self-start"
+          className="space-y-6 p-6 sm:p-8" drift={10} tilt={2}>
           <div className="space-y-2 border-b border-border pb-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+              <span className="text-xs font-semibold tracking-[0.01em] text-muted-foreground">
                 {product.categoryName}
               </span>
               <StatusBadge status={activeVariant?.availability ?? product.availability} />
@@ -257,7 +254,7 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
           {/* SIZE SELECTOR */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em]">
+              <span className="text-xs font-semibold tracking-[0.01em]">
                 Select Size:{" "}
                 <strong className="text-accent">{activeVariant?.label}</strong>
               </span>
@@ -289,13 +286,15 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
             <QuantityStepper value={qty} onChange={setQty} disabled={isOutOfStock} />
             <Button
               size="lg"
-              className="flex-1 gap-2"
+              className={`flex-1 gap-2 transition-colors duration-300 ${justAdded ? "!bg-white !text-foreground ring-1 ring-foreground" : ""}`}
               disabled={isOutOfStock}
               onClick={handleAddToBag}
             >
               <ShoppingBag className="h-4 w-4" />
               <span>
-                {isOutOfStock
+                {justAdded
+                  ? "Added ✓"
+                  : isOutOfStock
                   ? "Sold Out"
                   : product.type === "made_to_order"
                     ? "Commission Made-to-Order"
@@ -342,7 +341,7 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
           <div className="space-y-4 border-t border-border pt-6 text-xs">
             {product.fabricNotes && (
               <div>
-                <h3 className="font-semibold uppercase tracking-[0.18em] text-foreground">
+                <h3 className="font-semibold tracking-[0.01em] text-foreground">
                   Fabric &amp; Provenance
                 </h3>
                 <p className="mt-1 leading-relaxed text-muted-foreground">
@@ -352,7 +351,7 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
             )}
             {product.fitNotes && (
               <div>
-                <h3 className="font-semibold uppercase tracking-[0.18em] text-foreground">
+                <h3 className="font-semibold tracking-[0.01em] text-foreground">
                   Silhouette &amp; Fit
                 </h3>
                 <p className="mt-1 leading-relaxed text-muted-foreground">
@@ -362,7 +361,7 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
             )}
             {product.careNotes && (
               <div>
-                <h3 className="font-semibold uppercase tracking-[0.18em] text-foreground">
+                <h3 className="font-semibold tracking-[0.01em] text-foreground">
                   Garment Care
                 </h3>
                 <p className="mt-1 leading-relaxed text-muted-foreground">
@@ -377,7 +376,7 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
               </span>
             </div>
           </div>
-        </div>
+        </GlassPanel>
       </div>
 
       {/* RELATED PIECES */}

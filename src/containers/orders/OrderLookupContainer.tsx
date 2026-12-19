@@ -42,7 +42,7 @@ export function OrderLookupContainer() {
     <div className="mx-auto max-w-xl px-4 py-16 sm:px-8">
       <div className="border border-border bg-surface-elevated p-8 space-y-6">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
+          <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
             GUEST ORDER TRACKING
           </p>
           <h1 className="mt-2 font-serif text-3xl font-normal uppercase">

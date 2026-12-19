@@ -52,7 +52,7 @@ function DynamicFormSection({
     return (
       <div className="border border-border bg-surface p-8 text-center space-y-4">
         <CheckCircle2 className="mx-auto h-10 w-10 text-success" />
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
+        <p className="text-xs font-semibold tracking-[0.01em] text-accent">
           REFERENCE: {submittedRef.referenceNumber}
         </p>
         <h3 className="font-serif text-2xl font-normal">
@@ -160,7 +160,7 @@ export function CustomFitContainer() {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 sm:py-16">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
+          <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
             ATELIER BESPOKE SERVICE
           </p>
           <h1 className="font-serif text-4xl font-normal uppercase sm:text-5xl">
@@ -237,7 +237,7 @@ export function ContactContainer() {
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16">
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5 space-y-6">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
+          <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
             CLIENT CONCIERGE &amp; SHOWROOM
           </p>
           <h1 className="font-serif text-4xl font-normal uppercase sm:text-5xl">

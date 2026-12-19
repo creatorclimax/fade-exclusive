@@ -74,7 +74,7 @@ export function ReceiptContainer({ token }: { token: string }) {
           </div>
 
           <div className="text-right">
-            <span className="inline-flex items-center gap-1.5 bg-success px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-success-foreground">
+            <span className="inline-flex items-center gap-1.5 bg-success px-3 py-1 text-[11px] font-semibold tracking-[0.01em] text-success-foreground">
               <ShieldCheck className="h-3.5 w-3.5" /> Official Payment Receipt
             </span>
             <p className="mt-3 font-mono text-lg font-bold">

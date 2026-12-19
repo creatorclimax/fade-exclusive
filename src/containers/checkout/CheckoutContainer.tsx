@@ -116,7 +116,7 @@ export function CheckoutContainer() {
       <div className="mb-6">
         <Link
           href="/shop"
-          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground"
+          className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.01em] text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Continue Shopping</span>

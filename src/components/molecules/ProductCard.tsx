@@ -197,7 +197,7 @@ export function ProductCard({
       <div className="flex flex-1 flex-col gap-3 pt-4">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="truncate text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+            <p className="truncate text-[10px] font-medium tracking-[0.01em] text-muted-foreground">
               {categoryName}
             </p>
             <Link

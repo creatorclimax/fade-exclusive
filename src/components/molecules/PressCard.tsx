@@ -42,7 +42,7 @@ export function PressCard({
       </div>
       <div className="flex flex-1 flex-col justify-between p-5">
         <div>
-          <div className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
+          <div className="flex items-center justify-between gap-2 text-[10px] font-semibold tracking-[0.01em] text-accent">
             <span>{outlet}</span>
             <span className="text-muted-foreground">{formatUtcDate(publishedDate)}</span>
           </div>
@@ -60,7 +60,7 @@ export function PressCard({
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.18em] text-foreground hover:text-accent"
+            className="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.01em] text-foreground hover:text-accent"
           >
             <span>Read Editorial</span>
             <ExternalLink className="h-3.5 w-3.5" />

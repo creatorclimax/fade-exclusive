@@ -21,52 +21,63 @@ const HOUSE_SLUGS = [
   "eko-artisanal-knit-polo",
 ] as const;
 
+/** Transparent cut-outs of the house models; they stand straight on the page. */
 const LOOK_META = [
   {
     name: "The Sovereign",
-    image: "/images/garments/agbada-sovereign-ochre.jpg",
+    image: "/images/cutouts/agbada-sovereign-ochre.webp",
+    w: 429,
+    h: 1055,
+    cropped: false,
     alt: "Model in a golden-ochre embroidered agbada ensemble",
+    pieces: [0, 4, 3],
   },
   {
     name: "Alabaster Court",
-    image: "/images/garments/agbada-royal-alabaster.jpg",
+    image: "/images/cutouts/agbada-royal-alabaster.webp",
+    w: 410,
+    h: 1108,
+    cropped: false,
     alt: "Model in a cream agbada with gold geometric embroidery and matching cap",
+    pieces: [1, 5, 4],
   },
   {
     name: "Sand Morning",
-    image: "/images/garments/modern-set-sand-tunic.jpg",
+    image: "/images/cutouts/modern-set-sand-tunic.webp",
+    w: 509,
+    h: 1106,
+    cropped: true,
     alt: "Model in a sand-toned senator tunic set",
+    pieces: [2, 0, 5],
   },
   {
     name: "Obsidian Noir",
-    image: "/images/garments/senator-obsidian-kaftan.jpg",
+    image: "/images/cutouts/senator-obsidian-kaftan.webp",
+    w: 322,
+    h: 1101,
+    cropped: false,
     alt: "Model in a black chevron-seamed kaftan with tailored trousers",
-  },
-  {
-    name: "The Crown",
-    image: "/images/garments/fila-aso-oke-crown.jpg",
-    alt: "Model wearing a hand-woven aso-oke fila cap",
+    pieces: [3, 1, 4],
   },
   {
     name: "Emerald Evening",
-    image: "/images/garments/occasion-emerald-jacket.jpg",
-    alt: "Model in an emerald occasion jacket",
+    image: "/images/cutouts/occasion-emerald-jacket.webp",
+    w: 447,
+    h: 1083,
+    cropped: true,
+    alt: "Model in a tailored evening jacket with a mandarin collar",
+    pieces: [5, 2, 3],
   },
 ] as const;
 
-const LOOKS = LOOK_META.map((meta, i) => ({
+const LOOKS = LOOK_META.map((meta) => ({
   ...meta,
-  // hero piece first, then two companions from the rest of the house
-  slugs: [
-    HOUSE_SLUGS[i]!,
-    HOUSE_SLUGS[(i + 4) % 6]!,
-    HOUSE_SLUGS[(i + 3) % 6]!,
-  ],
+  slugs: meta.pieces.map((i) => HOUSE_SLUGS[i]!),
 }));
 
 const N_LOOKS = LOOKS.length;
-const N_BODIES = 12; // six looks, cloned once, around the ring
-const AR = 0.75; // 3:4 portrait plates
+const N_BODIES = 10; // five looks, cloned once, around the ring
+const AR = 0.46; // average cut-out proportion, used for culling and mobile fit
 const FS = 1.08; // front plate stands 8% taller
 const SPRING_K = 95;
 const SPRING_C = 2 * Math.sqrt(SPRING_K);
@@ -691,7 +702,7 @@ export function RunwaySection({
                 Try the Look.
               </h1>
               <p className="rw__sub">
-                Six looks, cut in Abuja and styled head to toe. Drag the ring,
+                Five looks, cut in Abuja and styled head to toe. Drag the ring,
                 open a look, choose your size and take the whole outfit.
               </p>
             </div>
@@ -724,12 +735,16 @@ export function RunwaySection({
                     className="rw__model"
                     aria-hidden={front || near ? undefined : true}
                   >
-                    <div className="rw__plate">
+                    <div
+                      className={`rw__figure${LOOKS[li]!.cropped ? " is-cropped" : ""}`}
+                      style={{ aspectRatio: `${LOOKS[li]!.w} / ${LOOKS[li]!.h}` }}
+                    >
+                      <span className="rw__shadow" aria-hidden="true" />
                       <img
                         src={LOOKS[li]!.image}
                         alt={LOOKS[li]!.alt}
-                        width={896}
-                        height={1200}
+                        width={LOOKS[li]!.w}
+                        height={LOOKS[li]!.h}
                         loading={a < N_LOOKS ? "eager" : "lazy"}
                         decoding="async"
                         draggable={false}
@@ -860,12 +875,16 @@ export function RunwaySection({
             }}
           >
             <div className="rw__lb-stage" data-lb-stage>
-                <div className="rw__lb-model">
+                <div
+                  className={`rw__lb-model${look.cropped ? " is-cropped" : ""}`}
+                  style={{ aspectRatio: `${look.w} / ${look.h}` }}
+                >
+                  <span className="rw__shadow" aria-hidden="true" />
                   <img src={look.image} alt={look.alt} draggable={false} />
                   <button
                     type="button"
                     className={`rw__pin${hot === 1 ? " is-hot" : ""}`}
-                    style={{ left: "49%", top: "46%", "--pi": 1 } as React.CSSProperties}
+                    style={{ left: "50%", top: "38%", "--pi": 1 } as React.CSSProperties}
                     tabIndex={zoom ? 0 : -1}
                     data-tip={heroPiece.product?.name ?? "The look"}
                     aria-label={`1: ${heroPiece.product?.name ?? "The look"}`}

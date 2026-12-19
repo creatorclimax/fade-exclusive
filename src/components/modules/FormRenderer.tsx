@@ -405,7 +405,7 @@ export function FormRenderer({
             <div key={field.key} className={cn("flex flex-col", colSpan)}>
               <label
                 htmlFor={fieldId}
-                className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground leading-snug"
+                className="text-xs font-semibold tracking-[0.01em] text-foreground leading-snug"
               >
                 {field.label}
                 {field.required && <span className="ml-1 text-accent">*</span>}
@@ -464,7 +464,7 @@ export function FormRenderer({
               <div>
                 <label
                   htmlFor={fieldId}
-                  className="block text-xs font-semibold uppercase tracking-[0.14em] text-foreground leading-snug"
+                  className="block text-xs font-semibold tracking-[0.01em] text-foreground leading-snug"
                 >
                   {field.label}
                   {field.required && <span className="ml-1 text-accent">*</span>}
@@ -522,7 +522,7 @@ export function FormRenderer({
         {leadingFields.length > 0 && (
           <div className="space-y-4">
             <div className="border-b border-border pb-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
+              <p className="text-[11px] font-semibold tracking-[0.01em] text-accent">
                 01 — Client &amp; Occasion Details
               </p>
             </div>
@@ -533,7 +533,7 @@ export function FormRenderer({
         {measurementFields.length > 0 && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
-              <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
+              <p className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.01em] text-accent">
                 <Ruler className="h-3.5 w-3.5" />
                 <span>02 — Body Proportions &amp; Measurements</span>
               </p>
@@ -548,7 +548,7 @@ export function FormRenderer({
         {trailingFields.length > 0 && (
           <div className="space-y-4">
             <div className="border-b border-border pb-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
+              <p className="text-[11px] font-semibold tracking-[0.01em] text-accent">
                 03 — Styling Notes &amp; Reference Vault
               </p>
             </div>

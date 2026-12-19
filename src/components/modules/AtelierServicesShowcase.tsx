@@ -134,7 +134,7 @@ export function AtelierServicesShowcase() {
         <AfricanHeritageBackdrop variant="rhythms-craft" tone="dark" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-8 sm:py-28">
           <EditorialReveal className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-lg border border-obsidian-foreground/20 bg-obsidian/80 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
+            <div className="inline-flex items-center gap-2 rounded-lg border border-obsidian-foreground/20 bg-obsidian/80 px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.01em] text-accent">
               <Sparkles className="h-3.5 w-3.5" />
               <span>ATELIER SERVICES &amp; BESPOKE CAPABILITIES</span>
             </div>
@@ -151,14 +151,14 @@ export function AtelierServicesShowcase() {
             <div className="flex flex-wrap gap-4 pt-2">
               <Link
                 href="/custom-fit"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-accent px-7 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent-foreground transition-all duration-200 hover:opacity-90 active:scale-[0.98]"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-accent px-7 py-3 text-xs font-semibold tracking-[0.01em] text-accent-foreground transition-all duration-200 hover:opacity-90 active:scale-[0.98]"
               >
                 <span>Commission Custom Fit</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/about"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-obsidian-foreground/30 px-7 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-obsidian-foreground transition-all duration-200 hover:bg-obsidian-foreground hover:text-obsidian active:scale-[0.98]"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-obsidian-foreground/30 px-7 py-3 text-xs font-semibold tracking-[0.01em] text-obsidian-foreground transition-all duration-200 hover:bg-obsidian-foreground hover:text-obsidian active:scale-[0.98]"
               >
                 <MapPin className="h-4 w-4" />
                 <span>Explore Our Atelier</span>
@@ -175,7 +175,7 @@ export function AtelierServicesShowcase() {
       <section className="bg-background py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <EditorialReveal className="max-w-2xl space-y-3">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
+            <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
               HOW WE SERVE OUR CLIENTS
             </p>
             <h2 className="font-serif text-3xl font-light sm:text-5xl">
@@ -200,7 +200,7 @@ export function AtelierServicesShowcase() {
                           <Icon className="h-5 w-5" />
                         </span>
                         <div>
-                          <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-accent">
+                          <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
                             {service.number} • {service.tag}
                           </p>
                           <h3 className="font-serif text-2xl font-normal text-foreground sm:text-3xl">
@@ -228,7 +228,7 @@ export function AtelierServicesShowcase() {
                       <div className="pt-2">
                         <Link
                           href={service.ctaHref}
-                          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-primary px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-primary-foreground transition-all duration-200 hover:bg-accent active:scale-[0.98]"
+                          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-primary px-6 py-2.5 text-xs font-semibold tracking-[0.01em] text-primary-foreground transition-all duration-200 hover:bg-accent active:scale-[0.98]"
                         >
                           <span>{service.ctaLabel}</span>
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -263,7 +263,7 @@ export function AtelierServicesShowcase() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           <EditorialReveal className="flex flex-wrap items-end justify-between gap-6 border-b border-border/70 pb-8">
             <div className="max-w-2xl space-y-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
+              <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
                 100% IN-HOUSE • ZERO THIRD-PARTY AGGREGATION
               </p>
               <h2 className="font-serif text-3xl font-light sm:text-5xl">
@@ -282,7 +282,7 @@ export function AtelierServicesShowcase() {
               <StaggerItem key={unit.code}>
                 <div className="flex h-full flex-col justify-between rounded-lg border border-border bg-surface-elevated p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60">
                   <div className="space-y-3">
-                    <span className="inline-block rounded-lg bg-surface px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
+                    <span className="inline-block rounded-lg bg-surface px-2.5 py-1 text-[10px] font-semibold tracking-[0.01em] text-accent">
                       {unit.code}
                     </span>
                     <h3 className="font-serif text-xl font-normal text-foreground">

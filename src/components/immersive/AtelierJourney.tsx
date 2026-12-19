@@ -1,0 +1,140 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { GlassPanel } from "@/components/immersive/GlassPanel";
+
+if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
+
+const CHAPTERS = [
+  {
+    n: "01",
+    title: "Measured",
+    body: "Every commission begins with your measurements, taken in Abuja or by video, and a conversation about where the piece will be worn.",
+    image: "/images/cutouts/senator-obsidian-kaftan.webp",
+  },
+  {
+    n: "02",
+    title: "Cut & embroidered",
+    body: "Cloth is cut by hand, then embroidered thread by thread. A single agbada can hold more than a hundred hours of work.",
+    image: "/images/cutouts/agbada-royal-alabaster.webp",
+  },
+  {
+    n: "03",
+    title: "Fitted to you",
+    body: "A final fitting, then pressed, wrapped and delivered. Adjustments are part of the price, not an extra.",
+    image: "/images/cutouts/agbada-sovereign-ochre.webp",
+  },
+] as const;
+
+/** Pinned, scroll-scrubbed journey: the stage stays while the figures and chapters change. */
+export function AtelierJourney() {
+  const root = React.useRef<HTMLElement | null>(null);
+
+  React.useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.classList.add("is-static");
+      return;
+    }
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 900px)", () => {
+      const figs = gsap.utils.toArray<HTMLElement>("[data-fig]", el);
+      const chs = gsap.utils.toArray<HTMLElement>("[data-chapter]", el);
+      gsap.set(figs.slice(1), { xPercent: 40, opacity: 0, scale: 0.92 });
+      gsap.set(chs.slice(1), { y: 40, opacity: 0 });
+      const tl = gsap.timeline({
+        defaults: { ease: "power2.inOut" },
+        scrollTrigger: {
+          trigger: el,
+          start: "top top",
+          end: "+=240%",
+          pin: true,
+          scrub: 0.8,
+          anticipatePin: 1,
+        },
+      });
+      for (let i = 1; i < figs.length; i++) {
+        tl.to(figs[i - 1]!, { xPercent: -40, opacity: 0, scale: 0.92, duration: 1 }, i)
+          .to(chs[i - 1]!, { y: -40, opacity: 0, duration: 0.6 }, i)
+          .to(figs[i]!, { xPercent: 0, opacity: 1, scale: 1, duration: 1 }, i)
+          .to(chs[i]!, { y: 0, opacity: 1, duration: 0.8 }, i + 0.2);
+      }
+      tl.to(
+        "[data-bar]",
+        { scaleX: 1, ease: "none", duration: figs.length - 1 + 1 },
+        0,
+      );
+    });
+    return () => mm.revert();
+  }, []);
+
+  return (
+    <section
+      ref={root}
+      aria-label="How a piece is made"
+      className="group/j relative overflow-hidden bg-surface lg:box-border lg:h-screen lg:pt-[88px]"
+    >
+      <div className="mx-auto grid h-full max-w-[1440px] grid-cols-1 items-center gap-10 px-5 py-20 sm:px-10 lg:grid-cols-12 lg:py-0">
+        <div className="relative z-10 lg:col-span-5">
+          <p className="mb-6 text-xs text-muted-foreground">The atelier, in three movements</p>
+          <div className="relative lg:min-h-[260px]">
+            {CHAPTERS.map((c, i) => (
+              <div
+                key={c.n}
+                data-chapter
+                className={`${i === 0 ? "" : "mt-12 lg:absolute lg:inset-x-0 lg:top-0 lg:mt-0"}`}
+              >
+                <span className="tabular text-sm text-accent">{c.n}</span>
+                <h2 className="mt-2 text-4xl font-normal leading-[1.02] tracking-[-0.03em] sm:text-6xl">
+                  {c.title}
+                </h2>
+                <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
+                  {c.body}
+                </p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 hidden h-px w-full max-w-md bg-border lg:block">
+            <div data-bar className="h-px origin-left scale-x-0 bg-foreground" />
+          </div>
+          <Link href="/services" className="link-draw mt-10 inline-flex min-h-11 items-center text-sm font-medium">
+            Commission a piece
+          </Link>
+        </div>
+
+        <div className="relative h-[70vh] lg:col-span-7 lg:h-[82vh]">
+          {CHAPTERS.map((c, i) => (
+            <div
+              key={c.n}
+              data-fig
+              className={`flex h-full items-end justify-center ${i === 0 ? "" : "max-lg:mt-10 lg:absolute lg:inset-0"}`}
+            >
+              <img
+                src={c.image}
+                alt=""
+                loading="lazy"
+                className="max-h-full w-auto object-contain"
+              />
+            </div>
+          ))}
+          <GlassPanel
+            outerClassName="absolute bottom-6 right-0 hidden w-56 sm:block lg:right-4"
+            className="p-5"
+            drift={22}
+            tilt={5}
+          >
+            <p className="text-xs text-muted-foreground">Typical timeline</p>
+            <p className="mt-1 text-2xl tracking-[-0.02em]">14–21 days</p>
+            <p className="mt-2 text-xs text-muted-foreground">
+              50% deposit starts the cut. Drag me, I spring back.
+            </p>
+          </GlassPanel>
+        </div>
+      </div>
+    </section>
+  );
+}

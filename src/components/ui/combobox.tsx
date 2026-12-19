@@ -110,7 +110,7 @@ export function Combobox({
 
         <ComboboxPortal>
           <ComboboxPositioner sideOffset={4} align="start" className="z-50 outline-none">
-            <ComboboxPopup className="z-50 max-h-72 w-[var(--anchor-width)] overflow-y-auto border border-accent bg-surface-elevated p-1 text-foreground shadow-xl outline-none">
+            <ComboboxPopup className="z-50 max-h-72 w-[var(--anchor-width)] overflow-y-auto border border-accent bg-surface-elevated p-1 text-foreground outline-none">
               <ComboboxEmpty className="px-3.5 py-3 text-center text-xs text-muted-foreground">
                 {emptyMessage}
               </ComboboxEmpty>

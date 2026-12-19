@@ -99,8 +99,8 @@ const FADE_SIGNATURES: SignatureArchetype[] = [
     ],
     imageUrl: "/images/garments/agbada-royal-alabaster.jpg",
     imageAlt: "Close detail of Royal Alabaster and Gold Hand-Embroidered Agbada",
-    ctaLabel: "View 2026 Signature Lookbook",
-    href: "/collections/signature-edit-2026",
+    ctaLabel: "Shop the 2026 pieces",
+    href: "/shop",
   },
   {
     id: "silhouette",
@@ -148,7 +148,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
         <div className="relative z-10 mx-auto max-w-6xl">
           <div className="flex items-start justify-between border-b border-obsidian-foreground/20 pb-8">
             <Logo variant="mark" markClassName="h-14 text-obsidian-foreground" />
-            <div className="text-right text-[11px] font-medium uppercase tracking-[0.28em] text-obsidian-foreground/80">
+            <div className="text-right text-[11px] font-medium tracking-[0.01em] text-obsidian-foreground/80">
               <p>BRAND &amp; GROWTH</p>
               <p>PORTFOLIO</p>
               <p className="mt-2 text-accent">2026</p>
@@ -165,7 +165,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
               <h1 className="font-serif text-6xl font-light tracking-[0.06em] sm:text-7xl md:text-8xl">
                 FADÉ
               </h1>
-              <p className="text-sm font-medium uppercase tracking-[0.42em] text-obsidian-foreground/90">
+              <p className="text-sm font-medium tracking-[0.01em] text-obsidian-foreground/90">
                 E X C L U S I V E S
               </p>
               <div className="pt-2 font-serif text-xl italic leading-relaxed text-obsidian-foreground/90 sm:text-2xl">
@@ -177,14 +177,14 @@ export function PortfolioShowcase({ className }: { className?: string }) {
               <div className="flex flex-wrap gap-4 pt-4">
                 <Link
                   href="/shop"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-accent px-8 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-accent-foreground transition-all duration-200 hover:opacity-90 active:scale-[0.98]"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-accent px-8 py-3 text-xs font-semibold tracking-[0.01em] text-accent-foreground transition-all duration-200 hover:opacity-90 active:scale-[0.98]"
                 >
                   <span>Shop 2026 Collection</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/custom-fit"
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-obsidian-foreground/40 px-8 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-obsidian-foreground transition-all duration-200 hover:bg-obsidian-foreground hover:text-obsidian active:scale-[0.98]"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-obsidian-foreground/40 px-8 py-3 text-xs font-semibold tracking-[0.01em] text-obsidian-foreground transition-all duration-200 hover:bg-obsidian-foreground hover:text-obsidian active:scale-[0.98]"
                 >
                   Commission Custom Fit
                 </Link>
@@ -197,7 +197,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
               transition={{ duration: 0.85, delay: 0.14, ease: LUXURY_EASE }}
               className="lg:col-span-5"
             >
-              <GsapParallaxFrame className="aspect-[4/5] w-full border border-obsidian-foreground/20 bg-surface shadow-2xl">
+              <GsapParallaxFrame className="aspect-[4/5] w-full border border-obsidian-foreground/20 bg-surface">
                 <img
                   src="/images/garments/senator-obsidian-kaftan.jpg"
                   alt="Fadé Exclusives Obsidian Noir Kaftan Editorial Cover"
@@ -207,7 +207,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
             </motion.div>
           </div>
 
-          <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-obsidian-foreground/20 pt-6 text-[10px] font-semibold uppercase tracking-[0.28em] text-obsidian-foreground/70">
+          <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-obsidian-foreground/20 pt-6 text-[10px] font-semibold tracking-[0.01em] text-obsidian-foreground/70">
             <div className="flex gap-6">
               <span>FASHION</span>
               <span>CULTURE</span>
@@ -226,7 +226,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
         <GsapMarquee
           items={ATELIER_MARQUEE}
           speed={30}
-          itemClassName="text-[11px] font-semibold uppercase tracking-[0.26em] text-foreground/80"
+          itemClassName="text-[11px] font-semibold tracking-[0.01em] text-foreground/80"
         />
       </div>
 
@@ -234,7 +234,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
       <section className="relative overflow-hidden bg-background px-6 py-20 md:px-14 md:py-28">
         <AfricanHeritageBackdrop variant="nok-earth" tone="light" />
         <div className="relative z-10 mx-auto max-w-5xl space-y-6">
-          <EditorialReveal className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
+          <EditorialReveal className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.01em] text-accent">
             <Sparkles className="h-3.5 w-3.5" />
             <span>VISION &amp; MISSION • ABUJA, NIGERIA</span>
           </EditorialReveal>
@@ -251,7 +251,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
       {/* PAGE 02 — THE DESIGNER & POINT OF VIEW */}
       <section className="bg-surface px-6 py-16 text-foreground md:px-14 md:py-24">
         <div className="mx-auto max-w-6xl">
-          <EditorialReveal className="flex items-center justify-between border-b border-border pb-4 text-[10px] font-semibold uppercase tracking-[0.28em] text-muted-foreground">
+          <EditorialReveal className="flex items-center justify-between border-b border-border pb-4 text-[10px] font-semibold tracking-[0.01em] text-muted-foreground">
             <span>02 — THE DESIGNER</span>
             <span>BRAND &amp; GROWTH PORTFOLIO</span>
           </EditorialReveal>
@@ -267,7 +267,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
               </p>
 
               <div className="pt-4 space-y-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.26em] text-accent">
+                <p className="text-xs font-semibold tracking-[0.01em] text-accent">
                   POINT OF VIEW
                 </p>
                 <div className="h-px w-12 bg-border" />
@@ -303,7 +303,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
           {/* 3 Pillars on Dark Obsidian Band */}
           <StaggerContainer className="mt-12 grid grid-cols-1 gap-8 rounded-lg bg-obsidian p-8 text-obsidian-foreground md:grid-cols-3 md:p-12">
             <StaggerItem className="space-y-3 border-b border-obsidian-foreground/20 pb-6 md:border-b-0 md:border-r md:pb-0 md:pr-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent">
+              <p className="text-xs font-semibold tracking-[0.01em] text-accent">
                 CREATIVE PHILOSOPHY
               </p>
               <p className="text-sm leading-relaxed text-obsidian-foreground/85">
@@ -312,7 +312,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
               </p>
             </StaggerItem>
             <StaggerItem className="space-y-3 border-b border-obsidian-foreground/20 pb-6 md:border-b-0 md:border-r md:pb-0 md:pr-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent">
+              <p className="text-xs font-semibold tracking-[0.01em] text-accent">
                 DESIGN LANGUAGE
               </p>
               <p className="text-sm leading-relaxed text-obsidian-foreground/85">
@@ -321,7 +321,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
               </p>
             </StaggerItem>
             <StaggerItem className="space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent">
+              <p className="text-xs font-semibold tracking-[0.01em] text-accent">
                 COMMERCIAL DISTINCTIVENESS
               </p>
               <p className="text-sm leading-relaxed text-obsidian-foreground/85">
@@ -339,7 +339,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
       {/* PAGE 03 — THE PRODUCT & INTERACTIVE "THE FADÉ SIGNATURE" */}
       <section className="bg-background px-6 py-16 text-foreground md:px-14 md:py-24">
         <div className="mx-auto max-w-6xl">
-          <EditorialReveal className="flex items-center justify-between border-b border-border pb-4 text-[10px] font-semibold uppercase tracking-[0.28em] text-muted-foreground">
+          <EditorialReveal className="flex items-center justify-between border-b border-border pb-4 text-[10px] font-semibold tracking-[0.01em] text-muted-foreground">
             <span>03 — THE PRODUCT</span>
             <span>TIMELESS PIECES. ENDLESS OCCASIONS.</span>
           </EditorialReveal>
@@ -387,7 +387,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
                     <p className="font-serif text-lg font-semibold text-accent">
                       {pillar.num} —
                     </p>
-                    <h3 className="mt-2 text-xs font-semibold uppercase tracking-[0.2em]">
+                    <h3 className="mt-2 text-xs font-semibold tracking-[0.01em]">
                       {pillar.title}
                     </h3>
                     <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
@@ -403,14 +403,14 @@ export function PortfolioShowcase({ className }: { className?: string }) {
           <EditorialReveal className="mt-14 overflow-hidden rounded-lg border border-obsidian-foreground/15 bg-obsidian p-6 text-obsidian-foreground sm:p-10">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-obsidian-foreground/20 pb-5">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-accent">
+                <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
                   INTERACTIVE ARCHETYPE EXPLORER
                 </p>
                 <h3 className="mt-1 font-serif text-2xl font-light sm:text-3xl">
                   The Fadé <span className="italic text-accent">Signature</span>
                 </h3>
               </div>
-              <span className="text-[10px] uppercase tracking-[0.24em] text-obsidian-foreground/70">
+              <span className="text-[10px] tracking-[0.01em] text-obsidian-foreground/70">
                 SELECT A CATEGORY TO INSPECT
               </span>
             </div>
@@ -433,7 +433,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
                     className={cn(
                       "flex flex-col items-center justify-center rounded-lg border px-4 py-3.5 text-center transition-all duration-200 cursor-pointer active:scale-[0.98]",
                       isSelected
-                        ? "border-accent bg-accent text-accent-foreground shadow-md"
+                        ? "border-accent bg-accent text-accent-foreground"
                         : "border-obsidian-foreground/20 bg-obsidian/60 text-obsidian-foreground hover:border-accent/70 hover:text-accent",
                     )}
                   >
@@ -447,7 +447,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
                     >
                       {sig.number}
                     </span>
-                    <span className="mt-1 text-xs font-semibold uppercase tracking-[0.16em]">
+                    <span className="mt-1 text-xs font-semibold tracking-[0.01em]">
                       {sig.label}
                     </span>
                   </button>
@@ -478,7 +478,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
 
                   <div className="lg:col-span-7 space-y-5">
                     <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
+                      <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
                         SIGNATURE {activeSignature.number} • {activeSignature.label}
                       </p>
                       <h4 className="mt-2 font-serif text-3xl font-light sm:text-4xl">
@@ -505,14 +505,14 @@ export function PortfolioShowcase({ className }: { className?: string }) {
                     <div className="flex flex-wrap gap-3 pt-3">
                       <Link
                         href={activeSignature.href}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-accent px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent-foreground transition-all duration-200 hover:opacity-90 active:scale-[0.98]"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-accent px-6 py-2.5 text-xs font-semibold tracking-[0.01em] text-accent-foreground transition-all duration-200 hover:opacity-90 active:scale-[0.98]"
                       >
                         <span>{activeSignature.ctaLabel}</span>
                         <ArrowRight className="h-4 w-4" />
                       </Link>
                       <Link
                         href="/custom-fit"
-                        className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-obsidian-foreground/30 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-obsidian-foreground transition-all duration-200 hover:border-accent hover:text-accent active:scale-[0.98]"
+                        className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-obsidian-foreground/30 px-5 py-2.5 text-xs font-semibold tracking-[0.01em] text-obsidian-foreground transition-all duration-200 hover:border-accent hover:text-accent active:scale-[0.98]"
                       >
                         Book Bespoke Fitting
                       </Link>
@@ -534,7 +534,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
         <AfricanHeritageBackdrop variant="ancestral-gallery" tone="dark" />
         <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-2">
           <EditorialReveal className="space-y-6">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
+            <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
               04 — THE MARKET
             </p>
             <h2 className="font-serif text-3xl font-light leading-tight sm:text-4xl">
@@ -564,7 +564,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
                   key={m.title}
                   className="border-l-2 border-accent py-1 pl-4"
                 >
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.22em]">
+                  <h3 className="text-xs font-semibold tracking-[0.01em]">
                     {m.title}
                   </h3>
                   <p className="mt-1 text-xs text-obsidian-foreground/80">
@@ -579,7 +579,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
             delay={0.12}
             className="space-y-6 rounded-lg border border-obsidian-foreground/20 bg-obsidian/70 p-8 backdrop-blur-sm"
           >
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
+            <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
               05 — EXISTING CUSTOMERS &amp; PROOF
             </p>
             <h3 className="font-serif text-3xl font-light">
@@ -604,7 +604,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
               ].map((proof) => (
                 <div
                   key={proof}
-                  className="rounded-lg border border-obsidian-foreground/20 px-3 py-3 text-center text-[10px] font-semibold uppercase tracking-[0.16em]"
+                  className="rounded-lg border border-obsidian-foreground/20 px-3 py-3 text-center text-[10px] font-semibold tracking-[0.01em]"
                 >
                   {proof}
                 </div>
@@ -620,7 +620,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
       {/* PAGE 06 — PRODUCTION CAPABILITY (BUILT FOR QUALITY. READY TO SCALE.) */}
       <section className="bg-background px-6 py-16 text-foreground md:px-14 md:py-24">
         <div className="mx-auto max-w-6xl">
-          <EditorialReveal className="flex items-center justify-between border-b border-border pb-4 text-[10px] font-semibold uppercase tracking-[0.28em] text-muted-foreground">
+          <EditorialReveal className="flex items-center justify-between border-b border-border pb-4 text-[10px] font-semibold tracking-[0.01em] text-muted-foreground">
             <span>06 — PRODUCTION CAPABILITY</span>
             <span>ABUJA, NIGERIA IN-HOUSE ATELIER</span>
           </EditorialReveal>
@@ -630,7 +630,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
               Built for quality.{" "}
               <span className="italic text-accent">Ready to scale.</span>
             </h2>
-            <p className="mt-2 text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+            <p className="mt-2 text-xs font-semibold tracking-[0.01em] text-muted-foreground">
               TRADITIONAL CRAFT. MODERN SYSTEMS. PRODUCTION THAT GROWS WITH
               DEMAND.
             </p>
@@ -673,7 +673,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
             ].map((cap) => (
               <StaggerItem key={cap.title}>
                 <div className="h-full rounded-lg border border-border bg-surface-elevated p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60">
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground">
+                  <h3 className="text-xs font-semibold tracking-[0.01em] text-foreground">
                     {cap.title}
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
@@ -693,7 +693,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
       <section className="bg-surface px-6 py-16 text-foreground md:px-14 md:py-24">
         <div className="mx-auto max-w-6xl space-y-14">
           <EditorialReveal>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
+            <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
               07 — GTM &amp; GLOBAL ROADMAP
             </p>
             <h2 className="mt-2 font-serif text-3xl font-light sm:text-5xl">
@@ -753,7 +753,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
                     <p className="font-serif text-3xl text-accent">
                       {pillar.step}
                     </p>
-                    <h3 className="mt-2 text-xs font-semibold uppercase tracking-[0.18em]">
+                    <h3 className="mt-2 text-xs font-semibold tracking-[0.01em]">
                       {pillar.title}
                     </h3>
                     <ul className="mt-3 space-y-1.5 text-xs text-muted-foreground">

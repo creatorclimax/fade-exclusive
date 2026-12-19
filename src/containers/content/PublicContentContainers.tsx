@@ -27,7 +27,7 @@ export function PressContainer() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 sm:py-16">
       <div className="border-b border-border pb-8">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
+        <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
           CULTURAL RECOGNITION
         </p>
         <h1 className="mt-2 font-serif text-4xl font-normal uppercase sm:text-5xl">
@@ -82,7 +82,7 @@ export function ContentPageContainer({ slug }: { slug: string }) {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-8 sm:py-16">
       <div className="border-b border-border pb-8">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
+        <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
           FADÉ EXCLUSIVES ATELIER
         </p>
         <h1 className="mt-2 font-serif text-4xl font-normal uppercase sm:text-5xl">
@@ -190,7 +190,7 @@ export function SizeGuidePageContainer() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8 sm:py-16 space-y-10">
       <div className="border-b border-border pb-8">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
+        <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
           ARCHITECTURAL PROPORTIONS
         </p>
         <h1 className="mt-2 font-serif text-4xl font-normal uppercase sm:text-5xl">
@@ -217,7 +217,7 @@ export function SizeGuidePageContainer() {
         </div>
         <Link
           href="/custom-fit"
-          className="inline-flex min-h-[44px] items-center justify-center bg-accent px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent-foreground"
+          className="inline-flex min-h-[44px] items-center justify-center bg-accent px-6 py-2.5 text-xs font-semibold tracking-[0.01em] text-accent-foreground"
         >
           Open Custom Fit Form
         </Link>
@@ -290,7 +290,7 @@ export function CartPageContainer() {
                     )}
                     <div className="space-y-1">
                       {line.categoryName && (
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                        <p className="text-[10px] font-semibold tracking-[0.01em] text-muted-foreground">
                           {line.categoryName}
                         </p>
                       )}
@@ -321,7 +321,7 @@ export function CartPageContainer() {
                         <button
                           type="button"
                           onClick={() => toggleDetails(line.variantId)}
-                          className="inline-flex cursor-pointer items-center gap-1 font-semibold uppercase tracking-[0.14em] text-foreground hover:text-accent"
+                          className="inline-flex cursor-pointer items-center gap-1 font-semibold tracking-[0.01em] text-foreground hover:text-accent"
                         >
                           {isExpanded ? (
                             <>
@@ -338,7 +338,7 @@ export function CartPageContainer() {
 
                         <Link
                           href={`/shop/${line.productSlug}`}
-                          className="inline-flex items-center gap-1 font-semibold uppercase tracking-[0.14em] text-accent underline underline-offset-4 hover:text-foreground"
+                          className="inline-flex items-center gap-1 font-semibold tracking-[0.01em] text-accent underline underline-offset-4 hover:text-foreground"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           <span>View Product Page</span>
@@ -452,7 +452,7 @@ export function CartPageContainer() {
             )}
             <Link
               href="/checkout"
-              className="flex min-h-[48px] w-full items-center justify-center bg-primary px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground hover:opacity-90"
+              className="flex min-h-[48px] w-full items-center justify-center bg-primary px-6 py-3 text-xs font-semibold tracking-[0.01em] text-primary-foreground hover:opacity-90"
             >
               Proceed to Guest Checkout
             </Link>

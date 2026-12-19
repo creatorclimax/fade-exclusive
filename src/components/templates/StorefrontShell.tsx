@@ -1,5 +1,7 @@
 "use client";
 
+import { ImmersiveLayer } from "@/components/immersive/ImmersiveLayer";
+import { BagToast } from "@/components/immersive/BagToast";
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -23,7 +25,6 @@ export interface StorefrontShellProps {
 
 const NAV_LINKS = [
   { href: "/shop", label: "Shop" },
-  { href: "/collections", label: "Lookbooks" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "Atelier" },
   { href: "/custom-fit", label: "Custom Fit" },
@@ -33,7 +34,6 @@ const NAV_LINKS = [
 const FOOTER_HOUSE_LINKS = [
   { href: "/about", label: "Brand & Growth Portfolio 2026" },
   { href: "/services", label: "Atelier Services & Bespoke" },
-  { href: "/collections", label: "Lookbooks & Archive" },
   { href: "/custom-fit", label: "Custom Fit & Measurements" },
   { href: "/press", label: "Press & Editorials" },
 ] as const;
@@ -95,6 +95,8 @@ export function StorefrontShell({
         Skip to main content
       </a>
 
+      <ImmersiveLayer />
+      <BagToast />
       {announcementBanner}
 
       {storePaused && (
@@ -175,12 +177,16 @@ export function StorefrontShell({
             >
               <path d="M4 8h16l1 16H3L4 8zM8 8V6a4 4 0 0 1 8 0v2" />
             </svg>
-            <span
+            <motion.span
+              key={cartCount}
+              initial={{ scale: cartCount > 0 ? 1.9 : 1, y: cartCount > 0 ? -3 : 0 }}
+              animate={{ scale: 1, y: 0 }}
+              transition={{ type: "spring", stiffness: 520, damping: 14 }}
               data-testid="cart-badge-count"
-              className="text-[10px] font-medium tabular"
+              className="text-[11px] font-semibold tabular"
             >
               {cartCount}
-            </span>
+            </motion.span>
           </button>
         </div>
       </header>
@@ -202,7 +208,7 @@ export function StorefrontShell({
                 aria-current={isActive ? "page" : undefined}
                 onClick={() => setMobileMenuOpen(false)}
                 className={cn(
-                  "flex min-h-[48px] items-center justify-between border-b border-border/60 px-3 text-xs uppercase tracking-[0.2em] transition-colors",
+                  "flex min-h-[48px] items-center justify-between border-b border-border/60 px-3 text-xs tracking-[0.01em] transition-colors",
                   isActive
                     ? "border-l-2 border-l-accent bg-surface font-bold text-accent"
                     : "font-semibold text-foreground hover:text-accent",
@@ -223,7 +229,7 @@ export function StorefrontShell({
                 aria-current={isContactActive ? "page" : undefined}
                 onClick={() => setMobileMenuOpen(false)}
                 className={cn(
-                  "flex min-h-[48px] items-center justify-between border-b border-border/60 px-3 text-xs uppercase tracking-[0.2em] transition-colors",
+                  "flex min-h-[48px] items-center justify-between border-b border-border/60 px-3 text-xs tracking-[0.01em] transition-colors",
                   isContactActive
                     ? "border-l-2 border-l-accent bg-surface font-bold text-accent"
                     : "font-semibold text-foreground hover:text-accent",
@@ -263,7 +269,7 @@ export function StorefrontShell({
             </div>
 
             <div>
-              <h2 className="text-[11px] font-medium uppercase tracking-[0.18em] text-obsidian-foreground/55">
+              <h2 className="text-[11px] font-medium tracking-[0.01em] text-obsidian-foreground/55">
                 The House
               </h2>
               <ul className="mt-4 space-y-2.5 text-xs">
@@ -296,7 +302,7 @@ export function StorefrontShell({
             </div>
 
             <div>
-              <h2 className="text-[11px] font-medium uppercase tracking-[0.18em] text-obsidian-foreground/55">
+              <h2 className="text-[11px] font-medium tracking-[0.01em] text-obsidian-foreground/55">
                 Client Services
               </h2>
               <ul className="mt-4 space-y-2.5 text-xs">
@@ -329,7 +335,7 @@ export function StorefrontShell({
             </div>
 
             <div>
-              <h2 className="text-[11px] font-medium uppercase tracking-[0.18em] text-obsidian-foreground/55">
+              <h2 className="text-[11px] font-medium tracking-[0.01em] text-obsidian-foreground/55">
                 Legal &amp; Policies
               </h2>
               <ul className="mt-4 space-y-2.5 text-xs">
@@ -367,7 +373,7 @@ export function StorefrontShell({
               © {new Date().getFullYear()} Fadé Exclusive Fashion House Ltd. All
               rights reserved.
             </p>
-            <p className="uppercase tracking-[0.22em]">
+            <p className="tracking-[0.01em]">
               ABUJA • LONDON • GLOBAL DIASPORA
             </p>
           </div>
