@@ -5,10 +5,9 @@ import { BagToast } from "@/components/immersive/BagToast";
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUp, Menu } from "lucide-react";
+import { ArrowUp, ArrowUpRight, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { Logo } from "@/components/atoms/Logo";
-import { SheetDrawer } from "@/components/ui/sheet";
 import { LUXURY_EASE } from "@/components/motion/EditorialMotion";
 import { cn } from "@/lib/utils";
 
@@ -73,24 +72,40 @@ export function StorefrontShell({
 }: StorefrontShellProps) {
   const pathname = usePathname();
   const activePath = currentPath ?? pathname ?? "";
-  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
-  const [isScrolled, setIsScrolled] = React.useState(false);
+  const [menuOpen, setMenuOpen] = React.useState(false);
+  const [scrolled, setScrolled] = React.useState(false);
+  const [hidden, setHidden] = React.useState(false);
 
   React.useEffect(() => {
+    let last = window.scrollY;
     const onScroll = () => {
-      setIsScrolled(window.scrollY > 48);
+      const y = window.scrollY;
+      setScrolled(y > 48);
+      if (y > 220 && y > last + 4) setHidden(true);
+      else if (y < last - 4 || y < 120) setHidden(false);
+      last = y;
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  React.useEffect(() => {
+    setMenuOpen(false);
+  }, [activePath]);
+
+  React.useEffect(() => {
+    document.documentElement.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.documentElement.style.overflow = "";
+    };
+  }, [menuOpen]);
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-primary focus:px-4 focus:py-2 focus:text-xs focus:uppercase focus:text-primary-foreground"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:bg-primary focus:px-4 focus:py-2 focus:text-xs focus:text-primary-foreground"
       >
         Skip to main content
       </a>
@@ -111,139 +126,125 @@ export function StorefrontShell({
 
       <header
         className={cn(
-          "sticky top-0 z-40 border-b bg-background/95 backdrop-blur-sm transition-[border-color] duration-300",
-          isScrolled ? "border-border" : "border-border/60",
+          "sticky top-0 z-40 transition-[transform,background-color,border-color] duration-500 ease-[cubic-bezier(.16,1,.3,1)]",
+          "border-b",
+          scrolled ? "border-border bg-background/80 backdrop-blur-xl" : "border-transparent bg-background",
+          hidden && !menuOpen ? "-translate-y-full" : "translate-y-0",
         )}
       >
-        <div
-          className={cn(
-            "mx-auto flex items-center gap-8 px-5 sm:px-10",
-            "h-[88px]",
-          )}
-        >
+        <div className="mx-auto grid h-[88px] max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-10">
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(true)}
+            onClick={() => setMenuOpen(true)}
             aria-label="Open navigation menu"
-            className="-ml-2 inline-flex h-11 w-11 cursor-pointer items-center justify-center text-foreground lg:hidden"
+            data-magnetic
+            className="group -ml-2 inline-flex h-11 cursor-pointer items-center gap-3 justify-self-start px-2 text-sm font-medium lg:hidden"
           >
-            <Menu className="h-5 w-5" strokeWidth={1.4} />
+            <span className="flex w-6 flex-col gap-[5px]" aria-hidden="true">
+              <span className="h-px w-full bg-foreground transition-all duration-300 group-hover:w-4" />
+              <span className="h-px w-full bg-foreground" />
+            </span>
+            Menu
           </button>
+
+          <nav
+            aria-label="Primary storefront navigation"
+            className="hidden items-center gap-9 justify-self-start lg:flex"
+          >
+            {NAV_LINKS.slice(0, 3).map((item) => (
+              <NavRoll key={item.href} href={item.href} label={item.label} active={isNavLinkActive(item.href, activePath)} />
+            ))}
+          </nav>
+
           <Link
             href="/"
             aria-label="Fadé Exclusives home"
             aria-current={activePath === "/" ? "page" : undefined}
-            className="mr-auto lg:mr-0"
+            className="justify-self-center"
           >
             <Logo variant="editorial" markClassName="h-7" />
           </Link>
 
-          <nav
-            aria-label="Primary storefront navigation"
-            className="ml-auto hidden items-center gap-8 lg:flex"
-          >
-            {NAV_LINKS.map((item) => {
-              const isActive = isNavLinkActive(item.href, activePath);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={isActive ? "page" : undefined}
-                  className="nav-link py-3 text-[13px] font-semibold tracking-[-0.005em] text-foreground"
-                  data-active={isActive || undefined}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <button
-            type="button"
-            onClick={onOpenCartDrawer}
-            data-testid="open-cart-button"
-            aria-label={`Open shopping bag (${cartCount} items)`}
-            className="group relative -mr-2 inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 px-2 text-foreground"
-          >
-            <svg
-              width="22"
-              height="24"
-              viewBox="0 0 24 26"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.3"
-              aria-hidden="true"
-              className="transition-transform duration-500 ease-[cubic-bezier(.2,1.6,.4,1)] group-hover:-translate-y-0.5 group-active:scale-90"
+          <div className="flex items-center gap-9 justify-self-end">
+            <nav aria-label="Secondary navigation" className="hidden items-center gap-9 lg:flex">
+              {NAV_LINKS.slice(3).map((item) => (
+                <NavRoll key={item.href} href={item.href} label={item.label} active={isNavLinkActive(item.href, activePath)} />
+              ))}
+            </nav>
+            <button
+              type="button"
+              onClick={onOpenCartDrawer}
+              data-testid="open-cart-button"
+              data-magnetic
+              aria-label={`Open shopping bag (${cartCount} items)`}
+              className="group relative inline-flex h-11 cursor-pointer items-center gap-2.5 overflow-hidden bg-foreground pl-5 pr-4 text-sm font-medium text-background"
             >
-              <path d="M4 8h16l1 16H3L4 8zM8 8V6a4 4 0 0 1 8 0v2" />
-            </svg>
-            <motion.span
-              key={cartCount}
-              initial={{ scale: cartCount > 0 ? 1.9 : 1, y: cartCount > 0 ? -3 : 0 }}
-              animate={{ scale: 1, y: 0 }}
-              transition={{ type: "spring", stiffness: 520, damping: 14 }}
-              data-testid="cart-badge-count"
-              className="text-[11px] font-semibold tabular"
-            >
-              {cartCount}
-            </motion.span>
-          </button>
+              <span className="absolute inset-0 translate-y-full bg-accent transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-y-0" />
+              <span className="relative">Bag</span>
+              <motion.span
+                key={cartCount}
+                initial={{ scale: cartCount > 0 ? 2 : 1 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 520, damping: 14 }}
+                data-testid="cart-badge-count"
+                className="relative inline-flex h-5 min-w-5 items-center justify-center bg-background px-1 text-[11px] font-semibold text-foreground tabular"
+              >
+                {cartCount}
+              </motion.span>
+            </button>
+          </div>
         </div>
       </header>
 
-      <SheetDrawer
-        open={mobileMenuOpen}
-        onOpenChange={setMobileMenuOpen}
-        side="left"
-        title="FADÉ EXCLUSIVES"
-        subtitle="African Luxury Fashion House"
-      >
-        <nav aria-label="Mobile navigation" className="flex flex-col space-y-1.5">
-          {NAV_LINKS.map((item) => {
-            const isActive = isNavLinkActive(item.href, activePath);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isActive ? "page" : undefined}
-                onClick={() => setMobileMenuOpen(false)}
-                className={cn(
-                  "flex min-h-[48px] items-center justify-between border-b border-border/60 px-3 text-xs tracking-[0.01em] transition-colors",
-                  isActive
-                    ? "border-l-2 border-l-accent bg-surface font-bold text-accent"
-                    : "font-semibold text-foreground hover:text-accent",
-                )}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            key="menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigation menu"
+            initial={{ clipPath: "inset(0 0 100% 0)" }}
+            animate={{ clipPath: "inset(0 0 0% 0)" }}
+            exit={{ clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.7, ease: LUXURY_EASE }}
+            className="fixed inset-0 z-[60] flex flex-col bg-foreground text-background"
+          >
+            <div className="flex h-[88px] items-center justify-between px-5 sm:px-10">
+              <span className="text-sm text-background/60">Menu</span>
+              <button
+                type="button"
+                onClick={() => setMenuOpen(false)}
+                aria-label="Close navigation menu"
+                className="inline-flex h-11 w-11 cursor-pointer items-center justify-center"
               >
-                <span>{item.label}</span>
-                {isActive && (
-                  <span className="h-1.5 w-1.5 bg-accent" aria-hidden="true" />
-                )}
-              </Link>
-            );
-          })}
-          {(() => {
-            const isContactActive = isNavLinkActive("/contact", activePath);
-            return (
-              <Link
-                href="/contact"
-                aria-current={isContactActive ? "page" : undefined}
-                onClick={() => setMobileMenuOpen(false)}
-                className={cn(
-                  "flex min-h-[48px] items-center justify-between border-b border-border/60 px-3 text-xs tracking-[0.01em] transition-colors",
-                  isContactActive
-                    ? "border-l-2 border-l-accent bg-surface font-bold text-accent"
-                    : "font-semibold text-foreground hover:text-accent",
-                )}
-              >
-                <span>Contact Atelier</span>
-                {isContactActive && (
-                  <span className="h-1.5 w-1.5 bg-accent" aria-hidden="true" />
-                )}
-              </Link>
-            );
-          })()}
-        </nav>
-      </SheetDrawer>
+                <X className="h-6 w-6" strokeWidth={1.2} />
+              </button>
+            </div>
+            <nav aria-label="Mobile navigation" className="flex flex-1 flex-col justify-center gap-1 px-5 sm:px-10">
+              {[...NAV_LINKS, { href: "/contact", label: "Contact" }].map((item, i) => (
+                <div key={item.href} className="overflow-hidden">
+                  <motion.div
+                    initial={{ y: "110%" }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.9, delay: 0.25 + i * 0.07, ease: LUXURY_EASE }}
+                  >
+                    <Link
+                      href={item.href}
+                      onClick={() => setMenuOpen(false)}
+                      aria-current={isNavLinkActive(item.href, activePath) ? "page" : undefined}
+                      className="flex items-baseline gap-4 py-1.5 text-[clamp(2.6rem,12vw,5rem)] font-normal leading-[1.02] tracking-[-0.04em] aria-[current=page]:text-accent"
+                    >
+                      <span className="tabular text-sm text-background/40">0{i + 1}</span>
+                      {item.label}
+                    </Link>
+                  </motion.div>
+                </div>
+              ))}
+            </nav>
+            <p className="px-5 pb-8 text-sm text-background/50 sm:px-10">Abuja, Nigeria · atelier@fadeexclusive.com</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {cartDrawerSlot}
 
@@ -251,137 +252,42 @@ export function StorefrontShell({
         {children}
       </main>
 
-      <footer className="border-t border-border bg-obsidian text-obsidian-foreground">
-        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
-            <div className="space-y-4 md:col-span-1">
-              <Link
-                href="/"
-                aria-current={activePath === "/" ? "page" : undefined}
-                className="inline-block"
-              >
-                <Logo variant="editorial" className="text-obsidian-foreground" />
-              </Link>
-              <p className="text-xs leading-relaxed text-obsidian-foreground/75">
-                African luxury. Contemporary expression. Ready-to-wear, made-to-order,
-                and bespoke occasionwear tailored in our Abuja, Nigeria atelier.
+      <footer className="relative overflow-hidden bg-foreground text-background">
+        <div className="mx-auto max-w-[1600px] px-5 pb-6 pt-24 sm:px-10 sm:pt-32">
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <p className="max-w-[16ch] text-4xl font-normal leading-[1.02] tracking-[-0.035em] sm:text-6xl">
+                Made for the occasion. Made for you.
               </p>
+              <Link
+                href="/custom-fit"
+                data-magnetic
+                className="group mt-10 inline-flex min-h-12 items-center gap-3 border border-background/40 px-6 text-sm font-medium transition-colors duration-500 hover:bg-background hover:text-foreground"
+              >
+                Commission a custom fit
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={1.4} />
+              </Link>
             </div>
-
-            <div>
-              <h2 className="text-[11px] font-medium tracking-[0.01em] text-obsidian-foreground/55">
-                The House
-              </h2>
-              <ul className="mt-4 space-y-2.5 text-xs">
-                {FOOTER_HOUSE_LINKS.map((link) => {
-                  const isActive = isNavLinkActive(link.href, activePath);
-                  return (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        aria-current={isActive ? "page" : undefined}
-                        className={cn(
-                          "inline-flex items-center gap-2 transition-colors",
-                          isActive
-                            ? "font-semibold text-obsidian-foreground underline decoration-1 underline-offset-4"
-                            : "text-obsidian-foreground/75 hover:text-obsidian-foreground",
-                        )}
-                      >
-                        {isActive && (
-                          <span
-                            className="inline-block h-1.5 w-1.5 bg-accent"
-                            aria-hidden="true"
-                          />
-                        )}
-                        <span>{link.label}</span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="text-[11px] font-medium tracking-[0.01em] text-obsidian-foreground/55">
-                Client Services
-              </h2>
-              <ul className="mt-4 space-y-2.5 text-xs">
-                {FOOTER_SERVICE_LINKS.map((link) => {
-                  const isActive = isNavLinkActive(link.href, activePath);
-                  return (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        aria-current={isActive ? "page" : undefined}
-                        className={cn(
-                          "inline-flex items-center gap-2 transition-colors",
-                          isActive
-                            ? "font-semibold text-obsidian-foreground underline decoration-1 underline-offset-4"
-                            : "text-obsidian-foreground/75 hover:text-obsidian-foreground",
-                        )}
-                      >
-                        {isActive && (
-                          <span
-                            className="inline-block h-1.5 w-1.5 bg-accent"
-                            aria-hidden="true"
-                          />
-                        )}
-                        <span>{link.label}</span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="text-[11px] font-medium tracking-[0.01em] text-obsidian-foreground/55">
-                Legal &amp; Policies
-              </h2>
-              <ul className="mt-4 space-y-2.5 text-xs">
-                {FOOTER_POLICY_LINKS.map((link) => {
-                  const isActive = isNavLinkActive(link.href, activePath);
-                  return (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        aria-current={isActive ? "page" : undefined}
-                        className={cn(
-                          "inline-flex items-center gap-2 transition-colors",
-                          isActive
-                            ? "font-semibold text-obsidian-foreground underline decoration-1 underline-offset-4"
-                            : "text-obsidian-foreground/75 hover:text-obsidian-foreground",
-                        )}
-                      >
-                        {isActive && (
-                          <span
-                            className="inline-block h-1.5 w-1.5 bg-accent"
-                            aria-hidden="true"
-                          />
-                        )}
-                        <span>{link.label}</span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+            <FooterColumn title="The house" links={FOOTER_HOUSE_LINKS} activePath={activePath} className="lg:col-span-2" />
+            <FooterColumn title="Client services" links={FOOTER_SERVICE_LINKS} activePath={activePath} className="lg:col-span-2" />
+            <FooterColumn title="Legal" links={FOOTER_POLICY_LINKS} activePath={activePath} className="lg:col-span-2" />
           </div>
 
-          <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-obsidian-foreground/15 pt-8 text-[11px] text-obsidian-foreground/60 sm:flex-row">
-            <p>
-              © {new Date().getFullYear()} Fadé Exclusive Fashion House Ltd. All
-              rights reserved.
-            </p>
-            <p className="tracking-[0.01em]">
-              ABUJA • LONDON • GLOBAL DIASPORA
-            </p>
+          <div className="mt-24 flex flex-col justify-between gap-3 border-t border-background/15 pt-6 text-xs text-background/50 sm:flex-row">
+            <p>© {new Date().getFullYear()} Fadé Exclusive Fashion House Ltd.</p>
+            <p>Abuja · London · Global diaspora</p>
           </div>
         </div>
+        <p
+          aria-hidden="true"
+          className="pointer-events-none select-none whitespace-nowrap text-center text-[27vw] font-normal leading-[0.74] tracking-[-0.07em] text-background/[0.07]"
+        >
+          FADÉ
+        </p>
       </footer>
 
       <AnimatePresence>
-        {isScrolled && (
+        {scrolled && (
           <motion.button
             type="button"
             initial={{ opacity: 0, y: 16, scale: 0.9 }}
@@ -390,12 +296,66 @@ export function StorefrontShell({
             transition={{ duration: 0.25, ease: LUXURY_EASE }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Scroll back to top"
-            className="fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-foreground bg-background text-foreground transition-colors duration-300 hover:bg-foreground hover:text-background"
+            className="fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 cursor-pointer items-center justify-center bg-foreground text-background transition-colors duration-300 hover:bg-accent"
           >
             <ArrowUp className="h-4 w-4" />
           </motion.button>
         )}
       </AnimatePresence>
+    </div>
+  );
+}
+
+function NavRoll({ href, label, active }: { href: string; label: string; active: boolean }) {
+  return (
+    <Link
+      href={href}
+      aria-current={active ? "page" : undefined}
+      data-magnetic
+      className="group relative inline-block overflow-hidden py-1 text-sm font-medium"
+    >
+      <span className="block transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-full">
+        {label}
+      </span>
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-full block py-1 text-accent transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-full"
+        style={{ top: "100%" }}
+      >
+        {label}
+      </span>
+      {active && <span className="absolute bottom-0 left-0 h-px w-full bg-foreground" />}
+    </Link>
+  );
+}
+
+function FooterColumn({
+  title,
+  links,
+  activePath,
+  className,
+}: {
+  title: string;
+  links: readonly { href: string; label: string }[];
+  activePath: string;
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      <h2 className="text-xs text-background/45">{title}</h2>
+      <ul className="mt-5 space-y-3 text-sm">
+        {links.map((link) => (
+          <li key={link.href}>
+            <Link
+              href={link.href}
+              aria-current={isNavLinkActive(link.href, activePath) ? "page" : undefined}
+              className="inline-block text-background/80 transition-[color,transform] duration-300 hover:translate-x-1 hover:text-background aria-[current=page]:text-accent"
+            >
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

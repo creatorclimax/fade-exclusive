@@ -177,3 +177,15 @@ p { text-wrap: pretty; }
     scroll-behavior: auto !important;
   }
 }
+
+
+/* ---------- motion engine ---------- */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+.fx-ring { transition: width .35s var(--ease-silk), height .35s var(--ease-silk), background-color .35s; }
+.fx-ring[data-hot="1"] { width: 76px; height: 76px; background-color: rgb(255 255 255 / 1); }
+.fx-line { will-change: transform; }
+@keyframes page-in { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+.page-in { animation: page-in .9s var(--ease-silk) backwards; }
+@media (prefers-reduced-motion: reduce) { .page-in { animation: none; } }

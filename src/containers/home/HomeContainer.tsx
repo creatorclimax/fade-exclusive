@@ -9,6 +9,7 @@ import { useProductsInfinite } from "@/services/products/products.hooks";
 import { usePublicPress } from "@/services/content/content.hooks";
 import { useCartStore } from "@/stores/cart.store";
 import { BannerBar } from "@/components/modules/BannerBar";
+import { DepthTunnel } from "@/components/immersive/DepthTunnel";
 import { AtelierJourney } from "@/components/immersive/AtelierJourney";
 import { RunwaySection } from "@/components/modules/RunwaySection";
 import type { QuickAddPayload } from "@/components/molecules/ProductCard";
@@ -120,6 +121,8 @@ export function HomeContainer() {
           itemClassName="text-[11px] font-medium tracking-[0.01em] text-foreground"
         />
       </div>
+
+      <DepthTunnel />
 
       <AtelierJourney />
 
