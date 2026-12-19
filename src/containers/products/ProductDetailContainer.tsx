@@ -286,7 +286,7 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
             <QuantityStepper value={qty} onChange={setQty} disabled={isOutOfStock} />
             <Button
               size="lg"
-              className={`flex-1 gap-2 transition-colors duration-300 ${justAdded ? "!bg-white !text-foreground ring-1 ring-foreground" : ""}`}
+              className={`flex-1 gap-2 transition-colors duration-300 ${justAdded ? "!bg-white !text-foreground ring-1 ring-foreground before:!hidden" : ""}`}
               disabled={isOutOfStock}
               onClick={handleAddToBag}
             >

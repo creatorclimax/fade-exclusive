@@ -57,7 +57,7 @@ export function OrderStatusContainer({ token }: { token: string }) {
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-8 sm:py-14 space-y-10">
       {/* HEADER SUMMARY BANNER */}
       <div className="bg-surface p-6 text-foreground sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-obsidian-foreground/20 pb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
           <div>
             <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
               ATELIER ORDER &amp; PAYMENT INSTRUCTIONS
