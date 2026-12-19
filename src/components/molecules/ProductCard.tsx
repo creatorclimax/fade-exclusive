@@ -194,15 +194,15 @@ export function ProductCard({
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 pt-4">
-        <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-1 flex-col gap-2 pt-3 sm:gap-3 sm:pt-4">
+        <div className="flex flex-col items-start gap-1 sm:flex-row sm:justify-between sm:gap-4">
           <div className="min-w-0">
             <p className="truncate text-[10px] font-medium tracking-[0.01em] text-muted-foreground">
               {categoryName}
             </p>
             <Link
               href={`/shop/${slug}`}
-              className="link-draw mt-1.5 inline text-[15px] font-medium leading-snug text-foreground"
+              className="link-draw mt-1.5 inline text-[13px] font-medium leading-snug text-foreground sm:text-[15px]"
             >
               {name}
             </Link>
@@ -212,13 +212,13 @@ export function ProductCard({
             originalAmountMinor={originalPriceMinor}
             currency={currency}
             size="sm"
-            className="shrink-0 flex-col items-end gap-0.5 pt-4 tabular"
+            className="shrink-0 flex-col items-start gap-0.5 tabular sm:items-end sm:pt-4"
           />
         </div>
 
         {type === "made_to_order" && leadTimeDays && (
           <p className="text-[11px] text-muted-foreground">
-            Made to order · {leadTimeDays} days in the atelier
+            Made to order · {leadTimeDays} days
           </p>
         )}
 
@@ -240,14 +240,14 @@ export function ProductCard({
                   aria-pressed={isSelected}
                   aria-label={`Select size ${v.label} for ${name}`}
                   className={cn(
-                    "min-h-8 min-w-9 cursor-pointer rounded-full border px-3 text-[11px] transition-[background-color,color,border-color,transform] duration-300 active:scale-95",
+                    "min-h-8 min-w-8 cursor-pointer rounded-full border px-2.5 text-[11px] transition-[background-color,color,border-color,transform] duration-300 active:scale-95",
                     isVarOut && "cursor-not-allowed line-through opacity-40",
                     isSelected
                       ? "border-foreground bg-foreground text-background"
                       : "border-border text-foreground hover:border-foreground",
                   )}
                 >
-                  {v.label.replace(/\s*\(.*\)$/, "")}
+                  {v.label.replace(/\s*\(.*\)$/, "").replace(/^Size\s+/i, "")}
                 </button>
               );
             })}
