@@ -279,7 +279,7 @@ export function DepthTunnel() {
       ref={section}
       data-no-fx
       aria-label="A walk through the house"
-      className="relative h-screen w-full overflow-hidden bg-foreground text-background"
+      className="relative h-[100svh] w-full overflow-hidden bg-foreground text-background"
     >
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
 
@@ -290,7 +290,7 @@ export function DepthTunnel() {
         </span>
       </div>
 
-      <div className="pointer-events-none absolute inset-0 flex items-end justify-start px-5 pb-20 sm:px-10 sm:pb-24">
+      <div className="pointer-events-none absolute inset-0 flex items-end justify-start px-5 pb-32 sm:px-10 sm:pb-24">
         <div className="relative h-[34vh] w-full max-w-5xl">
           {CHAPTERS.map((c, i) => (
             <div
@@ -309,9 +309,9 @@ export function DepthTunnel() {
         </div>
       </div>
 
-      <div className="absolute bottom-7 right-20 flex items-center gap-6 text-xs text-background/60 sm:right-24">
+      <div className="absolute inset-x-5 bottom-[max(1.5rem,env(safe-area-inset-bottom))] flex items-center justify-end gap-6 text-xs text-background/60 sm:inset-x-auto sm:bottom-7 sm:right-24">
         <span className="hidden sm:inline">Scroll to walk · move to look around</span>
-        <Link href="/services" className="cta cta-light pointer-events-auto !min-h-11">
+        <Link href="/services" className="cta cta-light pointer-events-auto !min-h-12 w-full sm:w-auto">
           The atelier
         </Link>
       </div>

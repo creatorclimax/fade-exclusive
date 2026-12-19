@@ -125,9 +125,8 @@ export function RunwaySection({
   const [armed, setArmed] = React.useState(false);
 
   // per-piece UI state, keyed `${look}:${slug}`
-  const [openPickers, setOpenPickers] = React.useState<Record<string, boolean>>({});
   const [selected, setSelected] = React.useState<Record<string, string>>({});
-  const [touched, setTouched] = React.useState<Record<string, boolean>>({});
+  const [, setTouched] = React.useState<Record<string, boolean>>({});
   const [added, setAdded] = React.useState<Record<string, boolean>>({});
   const [message, setMessage] = React.useState("");
   const [sweepKey, setSweepKey] = React.useState(0);
@@ -618,40 +617,13 @@ export function RunwaySection({
     };
   };
 
-  const togglePicker = (look: number, slug: string) => {
-    engage();
-    setOpenPickers((o) => ({ ...o, [keyOf(look, slug)]: !o[keyOf(look, slug)] }));
-  };
-
-  const confirmOne = (look: number, p: ProductCardViewProps) => {
-    const payload = toPayload(look, p);
-    if (!payload) return;
-    const k = keyOf(look, p.slug);
-    setTouched((t) => ({ ...t, [k]: true }));
-    setAdded((a) => ({ ...a, [k]: true }));
-    setOpenPickers((o) => ({ ...o, [k]: false }));
-    setMessage("");
-    onAddItems([payload]);
-  };
-
   const addFullLook = (look: number) => {
     engage();
     setMessage("");
     const pieces = piecesFor(look).filter((x) => x.product);
     const todo = pieces.filter((x) => !added[keyOf(look, x.slug)]);
     if (!todo.length) return;
-    const ready = todo.filter((x) => touched[keyOf(look, x.slug)]);
-    const pending = todo.filter((x) => !touched[keyOf(look, x.slug)]);
-    if (pending.length) {
-      setOpenPickers((o) => {
-        const n = { ...o };
-        pending.forEach((x) => (n[keyOf(look, x.slug)] = true));
-        return n;
-      });
-      setMessage(
-        `Pick a size for: ${pending.map((x) => x.product!.name).join(", ")}`,
-      );
-    }
+    const ready = todo;
     if (ready.length) {
       const payloads = ready
         .map((x) => toPayload(look, x.product!))
@@ -951,8 +923,7 @@ export function RunwaySection({
                 {pieces.map((piece, n) => {
                   const p = piece.product;
                   const k = keyOf(index, piece.slug);
-                  const isOpen = !!openPickers[k];
-                  const isAdded = !!added[k];
+                                    const isAdded = !!added[k];
                   const num = n + 1;
                   if (!p) {
                     return (
@@ -968,13 +939,12 @@ export function RunwaySection({
                     );
                   }
                   const v = variantFor(index, p);
-                  const inStock = p.availability !== "out_of_stock" && !!p.variants?.length;
                   const pickerId = `runway-picker-${index}-${p.slug}`;
                   return (
                     <li
                       key={piece.slug}
                       data-card={num}
-                      className={`rw__item${hot === num ? " is-hot" : ""}${isOpen ? " is-picking" : ""}${isAdded ? " is-added" : ""}`}
+                      className={`rw__item${hot === num ? " is-hot" : ""}${isAdded ? " is-added" : ""}`}
                       style={{ "--i": num } as React.CSSProperties}
                       onPointerEnter={(e) => {
                         if (e.pointerType === "mouse") hotRow(num);
@@ -983,11 +953,6 @@ export function RunwaySection({
                         if (e.pointerType === "mouse") hotRow(null);
                       }}
                     >
-                      {n === 0 ? (
-                        <span className="rw__tag">
-                          <span className="rw__tag-text">Lead</span>
-                        </span>
-                      ) : null}
                       <Link
                         href={`/shop/${p.slug}`}
                         className="rw__media"
@@ -1018,28 +983,7 @@ export function RunwaySection({
                           ) : null}
                         </span>
                       </div>
-                      <button
-                        type="button"
-                        className="rw__add"
-                        disabled={!inStock || isAdded}
-                        aria-expanded={isAdded ? undefined : isOpen}
-                        aria-controls={pickerId}
-                        aria-label={
-                          isAdded
-                            ? `Added to bag: ${p.name}`
-                            : `Choose size and add to bag: ${p.name}`
-                        }
-                        onClick={() => togglePicker(index, piece.slug)}
-                      >
-                        <svg className="rw__i-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
-                          <path d="M12 4v16M4 12h16" />
-                        </svg>
-                        <svg className="rw__i-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                          <path d="M4.5 12.5l5 5L19.5 7" />
-                        </svg>
-                      </button>
-
-                      {isOpen && !isAdded ? (
+                      {!isAdded ? (
                         <div className="rw__picker" id={pickerId}>
                           <fieldset className="rw__opt">
                             <legend className="rw__opt-name">Size</legend>
@@ -1071,14 +1015,6 @@ export function RunwaySection({
                               })}
                             </div>
                           </fieldset>
-                          <button
-                            type="button"
-                            className="rw__confirm"
-                            onClick={() => confirmOne(index, p)}
-                          >
-                            <span>Add to bag</span>
-                            <span className="rw__sr"> — {p.name}</span>
-                          </button>
                         </div>
                       ) : null}
                     </li>
@@ -1093,7 +1029,7 @@ export function RunwaySection({
                 <div className="rw__bundle-row">
                   <div className="rw__bundle-copy">
                     <span className="rw__bundle-title">Total</span>
-                    <span className="rw__bundle-note">All The piece, one fitting</span>
+                    <span className="rw__bundle-note">One piece, one fitting</span>
                   </div>
                   <div className="rw__bundle-price tabular">
                     <strong>

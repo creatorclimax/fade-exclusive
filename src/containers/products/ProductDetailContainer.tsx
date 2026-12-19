@@ -1,5 +1,6 @@
 "use client";
 
+import { TurntableStage, CUTOUT_BY_SLUG } from "@/components/immersive/TurntableStage";
 import { GlassPanel } from "@/components/immersive/GlassPanel";
 import * as React from "react";
 import Link from "next/link";
@@ -54,7 +55,9 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
   };
 
   const [selectedVariantId, setSelectedVariantId] = React.useState<string>("");
-  const [selectedImageIdx, setSelectedImageIdx] = React.useState(0);
+  const cutout = product ? CUTOUT_BY_SLUG[product.slug] : undefined;
+  const [pickedImageIdx, setSelectedImageIdx] = React.useState<number | null>(null);
+  const selectedImageIdx = pickedImageIdx ?? (cutout ? -1 : 0);
   const [qty, setQty] = React.useState(1);
   const [justAdded, setJustAdded] = React.useState(false);
   const [sizeGuideOpen, setSizeGuideOpen] = React.useState(false);
@@ -168,21 +171,43 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
         {/* LEFT GALLERY */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="relative aspect-[3/4] w-full overflow-hidden border border-border bg-surface">
-            <img
-              src={activeImage.url}
-              alt={activeImage.altText}
-              className="h-full w-full object-cover"
+          {cutout && selectedImageIdx === -1 ? (
+            <TurntableStage
+              src={cutout.src}
+              alt={`${product.name} on the turntable`}
+              label={product.name.split(" ")[0] ?? ""}
             />
-            {product.activeOfferLabel && (
-              <div className="absolute left-4 top-4 bg-accent px-3 py-1.5 text-xs font-semibold tracking-[0.01em] text-accent-foreground">
-                {product.activeOfferLabel}
-              </div>
-            )}
-          </div>
+          ) : (
+            <div className="relative aspect-[3/4] w-full overflow-hidden bg-surface">
+              <img
+                src={activeImage.url}
+                alt={activeImage.altText}
+                className="h-full w-full object-cover"
+              />
+              {product.activeOfferLabel && (
+                <div className="absolute left-4 top-4 bg-accent px-3 py-1.5 text-xs font-semibold tracking-[0.01em] text-accent-foreground">
+                  {product.activeOfferLabel}
+                </div>
+              )}
+            </div>
+          )}
 
-          {product.images.length > 1 && (
+          {(product.images.length > 1 || cutout) && (
             <div className="grid grid-cols-4 gap-3 sm:grid-cols-5">
+              {cutout && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedImageIdx(-1)}
+                  aria-label="Turntable view"
+                  className={`aspect-[3/4] overflow-hidden border bg-surface ${
+                    selectedImageIdx === -1
+                      ? "border-2 border-primary"
+                      : "border-border opacity-75 hover:opacity-100"
+                  }`}
+                >
+                  <img src={cutout.src} alt="" className="h-full w-full object-contain object-bottom" />
+                </button>
+              )}
               {product.images.map((img, idx) => (
                 <button
                   key={img.id}
