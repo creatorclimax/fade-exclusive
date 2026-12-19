@@ -16,39 +16,39 @@ export interface FaqItem {
 export const DEFAULT_ATELIER_FAQS: FaqItem[] = [
   {
     category: "Atelier & Authenticity",
-    question: "Where are Fadé Exclusives garments crafted, and do you use third-party vendors?",
+    question: "Where is everything made?",
     answer:
-      "Every garment is cut, embroidered, and finished 100% in-house at our flagship Abuja, Nigeria Atelier (Abuja, Nigeria). We operate with zero third-party marketplace aggregation—giving you direct traceability from hand-loomed Aso-Oke textiles to final pressing.",
+      "In our Abuja atelier. Cut, embroidered and finished in-house, with no third-party vendors.",
   },
   {
     category: "Deposits & Payments",
-    question: "How does the 50% Made-to-Order deposit and manual bank transfer work?",
+    question: "How do deposits work?",
     answer:
-      "Ready-to-wear pieces require full payment within 48 hours to hold your reserved stock. Made-to-Order and Custom-Fit commissions can be initiated with a 50% Atelier deposit via direct Nigerian bank transfer. Once confirmed, you receive a cryptographically signed digital receipt and production timeline.",
+      "Ready-to-wear: pay in full within 48 hours. Made-to-order: pay 50% by bank transfer to start. You get a receipt and timeline.",
   },
   {
     category: "Lead Times",
-    question: "How long does a Made-to-Order Agbada or Custom-Fit commission take?",
+    question: "How long does it take?",
     answer:
-      "Standard Made-to-Order pieces require 10–14 atelier working days depending on embroidery intricacy. Fully bespoke bridal, royal, or ceremonial commissions typically require 2–3 weeks, including a mid-production fitting or video silhouette check for international clients.",
+      "Made-to-order: 10–14 working days. Fully bespoke: 2–3 weeks, with a mid-way fitting or video check.",
   },
   {
     category: "Measurements & Fit",
-    question: "Can I commission Custom Fit if I live outside Abuja or abroad?",
+    question: "Can I order from abroad?",
     answer:
-      "Yes. You can submit your measurements directly through our Custom Fit page (in cm or inches) or schedule a 15-minute live WhatsApp measurement walkthrough with our head cutter. Every commission also includes complimentary fit adjustments within 14 days of delivery.",
+      "Yes. Send measurements online, or book a 15-minute WhatsApp walkthrough. Free fit tweaks for 14 days.",
   },
   {
     category: "Delivery",
-    question: "Do you offer white-glove delivery across Nigeria and internationally?",
+    question: "Do you deliver worldwide?",
     answer:
-      "We offer Abuja White-Glove Courier delivery (same or next day within FCT), insured nationwide express dispatch to Lagos, Port Harcourt, and major Nigerian cities, and DHL Express worldwide shipping to the UK, US, Europe, and across Africa.",
+      "Yes. Same or next day in Abuja, insured express across Nigeria, and DHL worldwide.",
   },
   {
     category: "Group Commissions",
-    question: "Can the Atelier dress groomsmen, wedding families, or executive groups?",
+    question: "Do you dress groups?",
     answer:
-      "Yes. Our Abuja Atelier accepts scheduled group commissions for weddings, chieftaincy ceremonies, and private galas—offering coordinated custom-dyed fabrics, individual measurements for every guest, and unified delivery dates.",
+      "Yes. Weddings, ceremonies and galas: matched fabric, individual measurements, one delivery date.",
   },
 ];
 
