@@ -12,19 +12,22 @@ const CHAPTERS = [
   {
     n: "01",
     title: "Measured",
-    body: "Every commission begins with your measurements, taken in Abuja or by video, and a conversation about where the piece will be worn.",
+    body: "We take your measurements in Abuja or by video.",
+    short: "Taken in Abuja or by video.",
     image: "/images/cutouts/senator-obsidian-kaftan.webp",
   },
   {
     n: "02",
     title: "Cut & embroidered",
-    body: "Cloth is cut by hand, then embroidered thread by thread. A single agbada can hold more than a hundred hours of work.",
+    body: "Cut by hand, embroidered thread by thread.",
+    short: "Hand-cut, thread by thread.",
     image: "/images/cutouts/agbada-royal-alabaster.webp",
   },
   {
     n: "03",
     title: "Fitted to you",
-    body: "A final fitting, then pressed, wrapped and delivered. Adjustments are part of the price, not an extra.",
+    body: "A final fitting, then pressed and delivered.",
+    short: "Fitted, pressed, delivered.",
     image: "/images/cutouts/agbada-sovereign-ochre.webp",
   },
 ] as const;
@@ -32,6 +35,37 @@ const CHAPTERS = [
 /** Pinned, scroll-scrubbed journey: the stage stays while the figures and chapters change. */
 export function AtelierJourney() {
   const root = React.useRef<HTMLElement | null>(null);
+  const rail = React.useRef<HTMLUListElement | null>(null);
+  const [railIndex, setRailIndex] = React.useState(0);
+  const onRailScroll = () => {
+    const el = rail.current;
+    if (!el) return;
+    const card = el.children[0] as HTMLElement | undefined;
+    const step = (card?.offsetWidth ?? 300) + 12;
+    setRailIndex(Math.min(CHAPTERS.length - 1, Math.round(el.scrollLeft / step)));
+  };
+
+  // one gentle nudge so people see the row moves
+  React.useEffect(() => {
+    const el = rail.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let done = false;
+    const io = new IntersectionObserver(
+      ([en]) => {
+        if (!en?.isIntersecting || done || el.scrollLeft > 0) return;
+        done = true;
+        el.style.scrollSnapType = "none";
+        el.scrollTo({ left: 90, behavior: "smooth" });
+        window.setTimeout(() => {
+          el.scrollTo({ left: 0, behavior: "smooth" });
+          window.setTimeout(() => (el.style.scrollSnapType = ""), 500);
+        }, 700);
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   React.useEffect(() => {
     const el = root.current;
@@ -138,13 +172,23 @@ export function AtelierJourney() {
 
       {/* mobile: a swipeable rail, one card per movement */}
       <div className="lg:hidden">
-        <div className="px-5 pb-6 pt-16 sm:px-10">
-          <p className="text-sm text-muted-foreground">The atelier, in three movements</p>
+        <div className="px-5 pb-5 pt-16 sm:px-10">
+          <p className="text-sm text-muted-foreground">The atelier</p>
           <h2 className="mt-3 max-w-[12ch] text-4xl font-normal leading-[1.02] tracking-[-0.035em]">
             How a piece is made
           </h2>
+          <div className="mt-6 inline-flex items-center gap-3 bg-foreground px-4 py-2.5 text-sm font-medium text-background">
+            Swipe left
+            <span className="swipe-arrows flex" aria-hidden="true">
+              <span>→</span>
+              <span>→</span>
+              <span>→</span>
+            </span>
+          </div>
         </div>
         <ul
+          ref={rail}
+          onScroll={onRailScroll}
           className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:px-10 [&::-webkit-scrollbar]:hidden"
           data-no-reveal
         >
@@ -152,9 +196,9 @@ export function AtelierJourney() {
             <li
               key={c.n}
               data-no-reveal
-              className="relative w-[84vw] max-w-[420px] shrink-0 snap-center overflow-hidden bg-background"
+              className="relative w-[78vw] max-w-[400px] shrink-0 snap-center overflow-hidden bg-background"
             >
-              <div className="relative flex h-[52vh] items-end justify-center overflow-hidden bg-surface">
+              <div className="relative flex h-[50vh] items-end justify-center overflow-hidden bg-surface">
                 <span
                   aria-hidden="true"
                   className="absolute -left-2 -top-6 select-none text-[46vw] font-normal leading-none tracking-[-0.06em] text-foreground/[0.06]"
@@ -165,12 +209,25 @@ export function AtelierJourney() {
               </div>
               <div className="p-6">
                 <h3 className="text-3xl font-normal tracking-[-0.03em]">{c.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{c.body}</p>
+                <p className="mt-2 text-[15px] leading-snug text-muted-foreground">{c.short}</p>
               </div>
             </li>
           ))}
         </ul>
-        <div className="px-5 pb-20 pt-4 sm:px-10">
+        <div className="flex items-center justify-between px-5 pb-16 pt-3 sm:px-10">
+          <div className="flex items-center gap-2" aria-hidden="true">
+            {CHAPTERS.map((c, i) => (
+              <span
+                key={c.n}
+                className={`h-1.5 transition-all duration-300 ${i === railIndex ? "w-8 bg-foreground" : "w-1.5 bg-foreground/25"}`}
+              />
+            ))}
+          </div>
+          <span className="tabular text-sm text-muted-foreground">
+            {railIndex + 1} / {CHAPTERS.length}
+          </span>
+        </div>
+        <div className="px-5 pb-20 sm:px-10">
           <Link href="/services" className="cta cta-solid w-full justify-between sm:w-auto">
             Commission a piece
           </Link>

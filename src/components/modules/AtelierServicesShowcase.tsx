@@ -9,12 +9,12 @@ const ATELIER_SERVICES = [
     tag: "BESPOKE TAILORING",
     title: "Custom-Fit & Ceremonial Commissions",
     description:
-      "Individually drafted patterns for landmark weddings, state ceremonies, and black-tie galas. Crafted from hand-loomed Aso-Oke, superfine merino wool, and raw silk with a structured 50% deposit milestone.",
+      "Patterns drawn for you. Weddings, ceremonies, galas.",
     deliverables: [
-      "Individual 14-point anatomical pattern drafting",
-      "Curated textile & embroidery thread swatch consultation",
-      "Mid-production basted fitting (in-person or live video)",
-      "Complimentary 14-day post-delivery fit adjustments",
+      "14-point pattern drafting",
+      "Fabric and thread swatches",
+      "Mid-way fitting, in person or video",
+      "Free fit tweaks for 14 days",
     ],
     ctaLabel: "Start Custom Commission",
     ctaHref: "/custom-fit",
@@ -25,12 +25,12 @@ const ATELIER_SERVICES = [
     tag: "PRIVATE APPOINTMENTS",
     title: "Abuja Flagship Atelier Styling & Visits",
     description:
-      "Experience our Abuja, Nigeria Flagship Atelier by private appointment. Walk through our fabric archive, inspect live hand-guided Zari embroidery, and be measured directly by our senior master tailor.",
+      "Visit the Abuja atelier. See the fabrics. Get measured.",
     deliverables: [
-      "Private 1-on-1 salon consultation in Abuja, Nigeria",
-      "Direct access to unreleased seasonal archive weaves",
-      "Full wardrobe architecture & Fila proportion pairing",
-      "Dedicated client profile saved for effortless future orders",
+      "Private one-to-one visit",
+      "First look at new weaves",
+      "Full outfit and fila pairing",
+      "Your sizes saved for next time",
     ],
     ctaLabel: "Book Atelier Visit",
     ctaHref: "/contact",
@@ -41,28 +41,28 @@ const ATELIER_SERVICES = [
     tag: "GROUP & ROYAL WARDROBES",
     title: "Groomsmen, Bridal Family & Executive Ensembles",
     description:
-      "Structured multi-garment production for wedding parties, royal entourages, and cultural delegations—featuring custom-dyed batch-matched textiles and guaranteed synchronized delivery schedules.",
+      "Matching outfits for wedding parties and delegations.",
     deliverables: [
-      "Batch-matched custom loom runs for 5 to 40+ guests",
-      "Individualized measurement intake per party member",
-      "Consolidated group invoicing & milestone tracking",
-      "Coordinated nationwide or diaspora DHL dispatch",
+      "Matched fabric for 5 to 40+ people",
+      "Measurements for each person",
+      "One invoice, one tracker",
+      "Delivery timed together",
     ],
     ctaLabel: "Request Group Quote",
     ctaHref: "/custom-fit",
-    imageUrl: "/images/cutouts/senator-obsidian-kaftan.webp",
+    imageUrl: "/images/cutouts/agbada-sovereign-ochre.webp",
   },
   {
     number: "04",
     tag: "GARMENT CARE & PRESERVATION",
     title: "Atelier Alteration, Pressing & Heirloom Care",
     description:
-      "Every Fadé Exclusives piece is built to become a generational heirloom. We provide specialist steam architecture, embroidery restoration, and tailored resizing exclusively for authentic Fadé garments.",
+      "Pressing, repairs and resizing for your Fadé pieces.",
     deliverables: [
-      "Complimentary fit refinement within 14 days of receipt",
-      "Specialist Zari & Aso-Oke steam pressing and storage boxes",
-      "Silhouette resizing for archived Fadé pieces",
-      "Verified authenticity record linked to your order code",
+      "Free fit tweaks for 14 days",
+      "Steam pressing and storage boxes",
+      "Resizing for older pieces",
+      "Authenticity record with your order",
     ],
     ctaLabel: "Contact Atelier Care",
     ctaHref: "/contact",
@@ -75,25 +75,25 @@ const PRODUCTION_UNITS = [
     code: "UNIT 01",
     name: "Heritage Textile & Loom Vault",
     detail:
-      "Curated hand-loomed Aso-Oke, heavyweight cashmere-wool suiting, and architectural brocades sourced directly from master weavers—zero middlemen.",
+      "Aso-Oke and fine suiting, bought direct from weavers.",
   },
   {
     code: "UNIT 02",
     name: "Pattern Architecture & Cutting Floor",
     detail:
-      "Every Agbada drape, Senator collar, and trouser break is hand-chalked and cut to millimeter precision inside our Abuja studio.",
+      "Every piece is chalked and cut by hand.",
   },
   {
     code: "UNIT 03",
     name: "Hand-Guided Zari Embroidery Room",
     detail:
-      "Dedicated artisans execute geometric heritage motifs with metallic silk and tone-on-tone threads, taking up to 36 hours per ceremonial piece.",
+      "Up to 36 hours of hand embroidery per piece.",
   },
   {
     code: "UNIT 04",
     name: "Quality Inspection & Private Vault",
     detail:
-      "Multi-point seam, drape, and steam inspection followed by signature garment-bag packaging and insured Abuja White-Glove or global DHL dispatch.",
+      "Final checks, then insured delivery.",
   },
 ];
 
@@ -107,7 +107,7 @@ export function AtelierServicesShowcase() {
             Beyond ready-to-wear.
           </h1>
           <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground">
-            From a single ceremonial commission to a full wedding party, every service is carried out in-house in Abuja, with complete traceability.
+            One commission or a whole wedding party. All made in-house.
           </p>
           <dl className="mt-10 grid max-w-2xl grid-cols-3 border-t border-border">
             {[

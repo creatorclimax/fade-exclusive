@@ -543,7 +543,7 @@ export function createInitialSeedStore() {
       categoryName: "The Agbada",
       collectionIds: ["col-01", "col-02"],
       description:
-        "An iconic study in form, texture, and cultural depth. The Oba Sovereign Agbada Ensemble is tailored in our Abuja atelier from heavyweight golden-ochre cashmere-blend suiting with a contrasting metallic gold woven chest panel and intricate geometric hand-embroidery across the front and back.",
+        "Golden-ochre agbada with gold chest panel and hand embroidery. Cut in Abuja.",
       priceMinor: 68000000, // NGN 680,000
       compareAtPriceMinor: 75000000,
       currency: "NGN",
@@ -622,7 +622,7 @@ export function createInitialSeedStore() {
       categoryName: "The Modern Set",
       collectionIds: ["col-01", "col-03"],
       description:
-        "Crisp optical-white two-piece contemporary Senator set featuring architectural horizontal chest pintucks, a concealed front placket, and the signature brushed-brass Fadé Exclusive pocket insignia. Designed for effortless sophistication from Abuja to London.",
+        "Optical-white two-piece senator set with fine chest pintucks and a clean, modern cut.",
       priceMinor: 28500000, // NGN 285,000
       compareAtPriceMinor: null,
       currency: "NGN",
@@ -702,7 +702,7 @@ export function createInitialSeedStore() {
       categoryName: "The Modern Set",
       collectionIds: ["col-01"],
       description:
-        "Featured on the cover of the Fadé Exclusives 2026 Portfolio. A commanding jet-black two-piece kaftan crafted from fluid Italian wool-silk crepe, complete with a mandarin collar, chest welt pocket for eyewear or fountain pen, and relaxed tailored trousers.",
+        "Jet-black two-piece kaftan from our 2026 portfolio cover. Sharp lines, easy drape.",
       priceMinor: 31000000, // NGN 310,000
       compareAtPriceMinor: 34000000,
       currency: "NGN",
@@ -772,7 +772,7 @@ export function createInitialSeedStore() {
       categoryName: "The Fila",
       collectionIds: ["col-01", "col-02"],
       description:
-        "Hand-loomed heritage Aso-Oke Fila in rich espresso brown and warm bronze diagonal stripes. Lined in breathable mulberry silk satin for all-day comfort and effortless shaping.",
+        "Hand-loomed Aso-Oke fila in espresso and bronze stripes, lined for comfort.",
       priceMinor: 8500000, // NGN 85,000
       compareAtPriceMinor: null,
       currency: "NGN",
@@ -841,7 +841,7 @@ export function createInitialSeedStore() {
       categoryName: "The Modern Set",
       collectionIds: ["col-03"],
       description:
-        "Open-weave unbleached ecru cotton knit polo with contrast obsidian ladder-stitch stripes, spread resort collar, and ribbed cuffs. A community favorite worn across social and cultural gatherings.",
+        "Open-weave ecru cotton polo with obsidian ladder-stitch stripes and a resort collar.",
       priceMinor: 16500000, // NGN 165,000
       compareAtPriceMinor: null,
       currency: "NGN",
@@ -1273,7 +1273,7 @@ export function createInitialSeedStore() {
       slug: "contact",
       title: "Atelier Concierge & Client Inquiries",
       description:
-        "Direct inquiries regarding ready-to-wear availability, international wholesale, press loans, or private appointments.",
+        "Questions, fittings, press or wholesale.",
       version: 1,
       fields: [
         {
@@ -1349,7 +1349,7 @@ export function createInitialSeedStore() {
       slug: "custom-fit",
       title: "Custom Fit & Bespoke Commission Request",
       description:
-        "Provide your event details, silhouette preferences, and body measurements. Our master pattern cutter will review your submission and prepare a tailored quotation.",
+        "Your event, your style, your measurements. We reply with a quote.",
       version: 1,
       fields: [
         {

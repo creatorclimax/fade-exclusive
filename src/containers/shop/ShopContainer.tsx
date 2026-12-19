@@ -138,7 +138,7 @@ export function ShopContainer() {
               The 2026 collection
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
-              Ready-to-wear statement garments and made-to-order ceremonial pieces, cut in-house at our Abuja atelier.
+              Ready-to-wear and made-to-order. Cut in Abuja.
             </p>
             {activeCoupon && (
               <div className="mt-6 inline-flex items-center gap-2 border border-border px-3.5 py-2 text-xs">

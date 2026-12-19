@@ -233,3 +233,9 @@ html.lenis, html.lenis body { height: auto; }
 .cta-light:hover { color: var(--foreground); }
 .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 @media (max-width: 520px) { .cta-row .cta { width: 100%; justify-content: space-between; } }
+
+@keyframes swipe-nudge { 0%, 100% { opacity: .25; transform: translateX(0); } 50% { opacity: 1; transform: translateX(4px); } }
+.swipe-arrows span { animation: swipe-nudge 1.2s ease-in-out infinite; }
+.swipe-arrows span:nth-child(2) { animation-delay: .15s; }
+.swipe-arrows span:nth-child(3) { animation-delay: .3s; }
+@media (prefers-reduced-motion: reduce) { .swipe-arrows span { animation: none; opacity: 1; } }

@@ -702,8 +702,7 @@ export function RunwaySection({
                 Try the Look.
               </h1>
               <p className="rw__sub">
-                Five looks, cut in Abuja and styled head to toe. Drag the ring,
-                open a look, choose your size and take the whole outfit.
+                Five looks. Drag the ring, pick one, add it to your bag.
               </p>
             </div>
             <span className="rw__sr" aria-live="polite" aria-atomic="true">

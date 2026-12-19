@@ -205,10 +205,10 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
           )}
         </div>
 
-        {/* RIGHT DETAILS */}
-        <GlassPanel outerClassName="lg:col-span-5 lg:sticky lg:top-28 lg:self-start"
-          className="space-y-6 p-6 sm:p-8" drift={10} tilt={2}>
-          <div className="space-y-2 border-b border-border pb-6">
+        {/* RIGHT: three floating panels at different depths (drift + tilt + throwable) */}
+        <div className="space-y-4 lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+          <GlassPanel className="space-y-5 p-6 sm:p-7" drift={6} tilt={1.5}>
+          <div className="space-y-2 pb-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold tracking-[0.01em] text-muted-foreground">
                 {product.categoryName}
@@ -251,6 +251,10 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
             {product.description}
           </p>
 
+          </GlassPanel>
+
+          <div className="lg:ml-8">
+            <GlassPanel className="space-y-5 p-6 sm:p-7" drift={13} tilt={3}>
           {/* SIZE SELECTOR */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
@@ -281,12 +285,17 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
             />
           </div>
 
+            </GlassPanel>
+          </div>
+
+          <div className="lg:-ml-2">
+            <GlassPanel className="p-5 sm:p-6" drift={22} tilt={4.5}>
           {/* QUANTITY & ADD TO BAG + FAVORITE */}
           <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
             <QuantityStepper value={qty} onChange={setQty} disabled={isOutOfStock} />
             <Button
               size="lg"
-              className={`flex-1 gap-2 transition-colors duration-300 ${justAdded ? "!bg-white !text-foreground ring-1 ring-foreground before:!hidden" : ""}`}
+              className={`flex-1 gap-2 rounded-full transition-colors duration-300 ${justAdded ? "!bg-white !text-foreground ring-1 ring-foreground before:!hidden" : ""}`}
               disabled={isOutOfStock}
               onClick={handleAddToBag}
             >
@@ -311,7 +320,7 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
                   ? `Remove ${product.name} from favorites`
                   : `Save ${product.name} to favorites`
               }
-              className="px-4"
+              className="rounded-full px-4"
             >
               <Heart
                 className={`h-4 w-4 ${
@@ -321,6 +330,10 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
             </Button>
           </div>
 
+            </GlassPanel>
+          </div>
+
+          <div className="space-y-4 pt-2 text-sm">
           <div className="bg-surface p-4 text-xs">
             <p className="font-semibold tracking-wider">
               Need Bespoke Measurements?
@@ -336,6 +349,7 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
               Request Custom Fit for this Piece →
             </Link>
           </div>
+
 
           {/* FABRIC, FIT & CARE ACCORDION DETAILS */}
           <div className="space-y-4 border-t border-border pt-6 text-xs">
@@ -376,7 +390,8 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
               </span>
             </div>
           </div>
-        </GlassPanel>
+          </div>
+        </div>
       </div>
 
       {/* RELATED PIECES */}

@@ -13,28 +13,28 @@ const MARQUEE = [
 ];
 
 const PILLARS = [
-  ["Creative philosophy", "Fashion is more than clothing; it is cultural expression, a form of storytelling and a vehicle for impact."],
-  ["Design language", "Bold silhouettes, rich textures, African references, refined details and a balance between tradition and modernity."],
-  ["Distinctiveness", "A unique position in the market: culturally authentic, globally relevant, and designed for the modern luxury customer."],
+  ["Creative philosophy", "Clothing as culture and storytelling."],
+  ["Design language", "Bold shapes. Rich textures. Tradition, made modern."],
+  ["Distinctiveness", "Rooted in Africa. Made for the world."],
 ] as const;
 
 const CRAFT = [
-  ["Atelier", "Skilled tailors and production teams, equipped with modern machines and dedicated workspace."],
-  ["Pattern cutting", "Precision cutting for consistent fit, architectural structure and clean finish."],
-  ["Fabrics", "Premium African and international textiles carefully sourced for quality, texture and durability."],
-  ["Design", "Continuous refinement of silhouettes and new seasonal capsules based on client feedback."],
-  ["Finishing", "Each piece is individually inspected, steam-pressed and prepared for delivery."],
-  ["Packaging", "Secure, elegant presentation boxes for a luxury unboxing experience."],
-  ["Studio", "A dedicated Abuja studio for design, prototyping, private fittings and small-batch production."],
-  ["Quality control", "Multi-stage checks for stitching tension, embroidery alignment, fit and finishing."],
+  ["Atelier", "Skilled tailors, modern machines."],
+  ["Pattern cutting", "Precise cuts. Clean fit."],
+  ["Fabrics", "Premium fabrics, chosen with care."],
+  ["Design", "New seasons, shaped by client feedback."],
+  ["Finishing", "Inspected and pressed, piece by piece."],
+  ["Packaging", "Gift-ready boxes."],
+  ["Studio", "Our Abuja studio. Design, fittings, small batches."],
+  ["Quality control", "Checked at every stage."],
 ] as const;
 
 const ROADMAP = [
-  ["01", "Digital commerce", "Direct-to-consumer flagship, international shipping, bespoke concierge."],
-  ["02", "Retail", "Selective boutiques, luxury retailers, curated pop-ups."],
-  ["03", "Asia", "Strategic market entry, local partnerships, luxury distribution."],
-  ["04", "Collaborations", "Designers and artists, luxury houses, cultural institutions."],
-  ["05", "Wholesale", "Curated international stockists and seasonal showroom appointments."],
+  ["01", "Digital commerce", "Online flagship, global shipping."],
+  ["02", "Retail", "Boutiques and pop-ups."],
+  ["03", "Asia", "New markets, local partners."],
+  ["04", "Collaborations", "Artists, designers, institutions."],
+  ["05", "Wholesale", "Selected stockists worldwide."],
 ] as const;
 
 export function PortfolioShowcase({ className }: { className?: string }) {
@@ -74,8 +74,8 @@ export function PortfolioShowcase({ className }: { className?: string }) {
       <section className="bg-surface">
         <div className="mx-auto max-w-[1100px] px-5 py-24 sm:px-10 sm:py-36">
           <ScrollWordReveal
-            text="African fashion does not need to imitate global luxury to participate in it. Fadé draws from African visual culture and translates it into silhouettes, materials and experiences made for the contemporary luxury customer."
-            accentWords={["African", "luxury", "silhouettes"]}
+            text="African luxury needs no imitation. We turn African culture into modern clothes."
+            accentWords={["African", "luxury"]}
           />
         </div>
       </section>
@@ -102,7 +102,7 @@ export function PortfolioShowcase({ className }: { className?: string }) {
             Built for quality
           </h2>
           <p className="mt-5 max-w-lg text-base text-muted-foreground" data-reveal>
-            Traditional craft, modern systems, production that grows with demand.
+            Traditional craft. Modern systems.
           </p>
           <div className="mt-14 grid grid-cols-1 border-t border-border sm:grid-cols-2 lg:grid-cols-4">
             {CRAFT.map(([t, d]) => (

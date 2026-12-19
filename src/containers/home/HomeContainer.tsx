@@ -32,25 +32,25 @@ const COMMISSION_STEPS = [
     step: "0 · 1",
     title: "Select or Submit Fit",
     detail:
-      "Choose a 2026 Ready-to-Wear piece or submit your bespoke measurements and event details through our Custom Fit studio.",
+      "Pick a piece, or send us your measurements.",
   },
   {
     step: "0 · 2",
     title: "50% Atelier Deposit",
     detail:
-      "Reserve stock for 48 hours or initiate Made-to-Order production with a 50% direct bank transfer and instant order code.",
+      "Pay half by bank transfer. We start cutting.",
   },
   {
     step: "0 · 3",
     title: "Hand-Looming & Fittings",
     detail:
-      "Our Abuja master cutters chalk, embroider, and finish your silhouette with milestone updates and mid-production checks.",
+      "Cut, embroidered and finished in Abuja. You get updates.",
   },
   {
     step: "0 · 4",
     title: "White-Glove Dispatch",
     detail:
-      "Delivered via Abuja White-Glove Courier or insured global DHL Express, backed by complimentary 14-day fit adjustments.",
+      "Insured delivery, plus free fit tweaks for 14 days.",
   },
 ];
 
@@ -131,8 +131,8 @@ export function HomeContainer() {
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-12">
           <div className="flex flex-col justify-center px-5 py-20 sm:px-10 sm:py-28 lg:col-span-7 lg:pr-20">
             <ScrollWordReveal
-              text="African fashion does not need to imitate global luxury to belong to it. Every agbada, senator set and fila is cut, embroidered and finished by hand in Abuja, then fitted to the person who will wear it."
-              accentWords={["luxury", "Abuja", "hand"]}
+              text="Cut by hand in Abuja. Fitted to you."
+              accentWords={["Abuja", "hand"]}
             />
             <dl className="mt-14 grid max-w-xl grid-cols-1 border-t border-border sm:grid-cols-3">
               {[
@@ -177,8 +177,7 @@ export function HomeContainer() {
                 From the Abuja loom to your wardrobe
               </h2>
               <p className="max-w-[38ch] text-sm leading-relaxed text-muted-foreground">
-                Clear milestones, transparent bank transfers and a named
-                atelier contact at every stage.
+                Four clear steps. One contact throughout.
               </p>
               <button
                 type="button"

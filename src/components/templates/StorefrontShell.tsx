@@ -296,7 +296,7 @@ export function StorefrontShell({
             transition={{ duration: 0.25, ease: LUXURY_EASE }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Scroll back to top"
-            className="fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 cursor-pointer items-center justify-center bg-foreground text-background transition-colors duration-300 hover:bg-accent"
+            className="fixed bottom-6 right-6 z-40 hidden h-11 sm:inline-flex w-11 cursor-pointer items-center justify-center bg-foreground text-background transition-colors duration-300 hover:bg-accent"
           >
             <ArrowUp className="h-4 w-4" />
           </motion.button>
