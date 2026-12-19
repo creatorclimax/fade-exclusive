@@ -174,7 +174,7 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
           {cutout && selectedImageIdx === -1 ? (
             <TurntableStage
               src={cutout.src}
-              alt={`${product.name} on the turntable`}
+              alt={`${product.name} in the studio`}
               label={product.name.split(" ")[0] ?? ""}
             />
           ) : (
@@ -198,7 +198,7 @@ export function ProductDetailContainer({ slug }: { slug: string }) {
                 <button
                   type="button"
                   onClick={() => setSelectedImageIdx(-1)}
-                  aria-label="Turntable view"
+                  aria-label="Studio view"
                   className={`aspect-[3/4] overflow-hidden border bg-surface ${
                     selectedImageIdx === -1
                       ? "border-2 border-primary"

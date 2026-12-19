@@ -11,13 +11,9 @@ export const CUTOUT_BY_SLUG: Record<string, { src: string; w: number; h: number 
   "bronze-espresso-aso-oke-fila": { src: "/images/cutouts/fila-aso-oke-crown.webp", w: 600, h: 600 },
 };
 
-const STIFFNESS = 0.08;
-const DAMPING = 0.8;
-
 /**
- * Turntable stage: the model stands on a soft floor. Drag to turn it; it
- * springs back on release. The cursor tilts the whole stage, and the big
- * name sits behind the model at a different depth.
+ * Studio stage: the model stands on a soft floor. The model and the big name
+ * behind it drift at different depths as the cursor moves. No fake turning.
  */
 export function TurntableStage({
   src,
@@ -31,15 +27,12 @@ export function TurntableStage({
   const stage = React.useRef<HTMLDivElement | null>(null);
   const model = React.useRef<HTMLImageElement | null>(null);
   const word = React.useRef<HTMLSpanElement | null>(null);
-  const [hinted, setHinted] = React.useState(false);
 
   React.useEffect(() => {
     const el = stage.current;
     const m = model.current;
     if (!el || !m) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let angle = 0, vel = 0;
-    let dragging = false, lastX = 0;
     let tx = 0, ty = 0, cx = 0, cy = 0;
     let raf = 0, visible = true;
 
@@ -52,31 +45,11 @@ export function TurntableStage({
       tx = 0;
       ty = 0;
     };
-    const down = (e: PointerEvent) => {
-      dragging = true;
-      lastX = e.clientX;
-      el.setPointerCapture(e.pointerId);
-      setHinted(true);
-    };
-    const drag = (e: PointerEvent) => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      lastX = e.clientX;
-      vel = dx * 0.6;
-      angle = Math.max(-70, Math.min(70, angle + dx * 0.6));
-    };
-    const up = () => {
-      dragging = false;
-    };
     const tick = () => {
       if (visible) {
         cx += (tx - cx) * 0.07;
         cy += (ty - cy) * 0.07;
-        if (!dragging) {
-          vel = (vel - angle * STIFFNESS) * DAMPING;
-          angle += vel;
-        }
-        m.style.transform = `translate3d(${(cx * 10).toFixed(2)}px, 0, 0) rotateY(${angle.toFixed(2)}deg)`;
+        m.style.transform = `translate3d(${(cx * 10).toFixed(2)}px, 0, 0)`;
         if (word.current) word.current.style.transform = `translate3d(${(-cx * 26).toFixed(2)}px, ${(-cy * 10).toFixed(2)}px, 0)`;
       }
       raf = requestAnimationFrame(tick);
@@ -87,20 +60,12 @@ export function TurntableStage({
     io.observe(el);
     el.addEventListener("pointermove", onMove);
     el.addEventListener("pointerleave", leave);
-    el.addEventListener("pointerdown", down);
-    el.addEventListener("pointermove", drag);
-    el.addEventListener("pointerup", up);
-    el.addEventListener("pointercancel", up);
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerleave", leave);
-      el.removeEventListener("pointerdown", down);
-      el.removeEventListener("pointermove", drag);
-      el.removeEventListener("pointerup", up);
-      el.removeEventListener("pointercancel", up);
     };
   }, []);
 
@@ -108,9 +73,8 @@ export function TurntableStage({
     <div
       ref={stage}
       data-no-fx
-      className="relative flex aspect-[4/5] w-full cursor-grab touch-pan-y select-none items-end justify-center overflow-hidden bg-surface active:cursor-grabbing"
-      style={{ perspective: 1100 }}
-    >
+      className="relative flex aspect-[4/5] w-full select-none items-end justify-center overflow-hidden bg-surface"
+          >
       <span
         ref={word}
         aria-hidden="true"
@@ -128,13 +92,7 @@ export function TurntableStage({
         alt={alt}
         draggable={false}
         className="relative mb-[3%] max-h-[92%] w-auto object-contain will-change-transform"
-        style={{ transformStyle: "preserve-3d" }}
       />
-      <span
-        className={`pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-background/80 px-4 py-2 text-xs backdrop-blur-md transition-opacity duration-700 ${hinted ? "opacity-0" : "opacity-100"}`}
-      >
-        Drag to turn
-      </span>
     </div>
   );
 }
